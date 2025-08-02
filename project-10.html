@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روبوت مكتبي ذكي - مساعدك الشخصي في العمل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #4A6FA5; /* أزرق معدني */
+            --secondary-color: #FF6B6B; /* أحمر فاقع */
+            --accent-color: #66C7F4; /* أزرق فاتح */
+            --dark-color: #1A1A2E;
+            --light-color: #F8F9FA;
+            --neon-blue: #00F5FF; /* أزرق نيون */
+            --neon-pink: #FF10F0; /* وردي نيون */
+            --glow-effect: 0 0 15px rgba(74, 111, 165, 0.8);
+            --robot-silver: #C0C0C0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+        
+        /* تصميم عصري للشريط العلوي */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--glow-effect);
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 10px var(--accent-color), 0 0 20px rgba(102, 199, 244, 0.5);
+            letter-spacing: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            text-shadow: 0 0 5px white;
+        }
+        
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* تصميم متداخل للصفحة الرئيسية */
+        .product-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+        
+        .product-hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .product-hero::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.2;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .product-hero::after {
+            content: "";
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            z-index: -1;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-20px) translateX(20px); }
+        }
+        
+        .product-image-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            transform-style: preserve-3d;
+            animation: rotate3d 30s infinite linear;
+            flex-shrink: 0;
+        }
+        
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(10deg); }
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            filter: drop-shadow(0 0 20px rgba(102, 199, 244, 0.7));
+        }
+        
+        .product-image:nth-child(1) {
+            transform: rotateY(0deg) translateZ(100px);
+        }
+        
+        .product-image:nth-child(2) {
+            transform: rotateY(90deg) translateZ(100px);
+        }
+        
+        .product-image:nth-child(3) {
+            transform: rotateY(180deg) translateZ(100px);
+        }
+        
+        .product-image:nth-child(4) {
+            transform: rotateY(270deg) translateZ(100px);
+        }
+        
+        .product-info {
+            max-width: 600px;
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 30px rgba(74, 111, 165, 0.3), inset 0 0 20px rgba(74, 111, 165, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-info::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 65%, var(--primary-color) 100%);
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .product-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(102, 199, 244, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .product-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            border-radius: 3px;
+        }
+        
+        .product-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--robot-silver);
+        }
+        
+        .product-description {
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-price::before {
+            content: "";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            margin-left: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .buy-button {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            color: var(--dark-color);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(74, 111, 165, 0.4);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .buy-button::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .buy-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 111, 165, 0.6);
+        }
+        
+        .buy-button:hover::before {
+            left: 100%;
+        }
+        
+        .buy-button i {
+            font-size: 1.5rem;
+        }
+        
+        /* قسم الميزات بتصميم عصري */
+        .features-section {
+            width: 100%;
+            padding: 4rem 2rem;
+            position: relative;
+            margin-top: 3rem;
+        }
+        
+        .features-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(74, 111, 165, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--accent-color);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::before, .section-title::after {
+            content: "⚡";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+        
+        .section-title::before {
+            right: calc(100% + 15px);
+        }
+        
+        .section-title::after {
+            left: calc(100% + 15px);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(74, 111, 165, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(74, 111, 165, 0.2);
+            border-color: var(--accent-color);
+        }
+        
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 60%, rgba(74, 111, 165, 0.1) 100%);
+            z-index: -1;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(102, 199, 244, 0.5);
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        .feature-description {
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* قسم معرض المنتج بتصميم متداخل */
+        .gallery-section {
+            width: 100%;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+        
+        .gallery-item {
+            width: 300px;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 15px 35px rgba(74, 111, 165, 0.4);
+        }
+        
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.2) 0%, transparent 70%);
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(transparent, rgba(26, 26, 46, 0.9));
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        .gallery-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+        
+        .gallery-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* قسم التقييمات بتصميم غير عادي */
+        .reviews-section {
+            width: 100%;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .review-card {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(74, 111, 165, 0.3);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(74, 111, 165, 0.2);
+            border-color: var(--accent-color);
+        }
+        
+        .review-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-color), var(--primary-color));
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            margin-left: 1rem;
+        }
+        
+        .review-user {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        
+        .review-stars {
+            color: var(--accent-color);
+            margin-right: auto;
+            font-size: 1rem;
+        }
+        
+        .review-date {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .review-content {
+            line-height: 1.7;
+            padding-right: 1rem;
+        }
+        
+        /* قسم الأسئلة الشائعة بتصميم متداخل */
+        .faq-section {
+            width: 100%;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(74, 111, 165, 0.3);
+        }
+        
+        .faq-item:hover {
+            border-color: var(--accent-color);
+        }
+        
+        .faq-question {
+            background: rgba(26, 26, 46, 0.7);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: rgba(26, 26, 46, 0.9);
+        }
+        
+        .faq-answer {
+            background: rgba(26, 26, 46, 0.5);
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            line-height: 1.7;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+        
+        .faq-toggle {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        /* قسم الدعوة للشراء بتصميم مميز */
+        .cta-section {
+            width: 100%;
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.1) 0%, rgba(26, 26, 46, 0.8) 100%);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .cta-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="%234A6FA5" stroke-width="0.5" stroke-dasharray="5,5" /></svg>');
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(102, 199, 244, 0.5);
+        }
+        
+        .cta-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            color: var(--dark-color);
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(74, 111, 165, 0.5);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            z-index: 1;
+        }
+        
+        .cta-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 111, 165, 0.7);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        /* تذييل الصفحة بتصميم غير تقليدي */
+        footer {
+            background: linear-gradient(to top, rgba(26, 26, 46, 0.9), rgba(26, 26, 46, 0.7));
+            padding: 4rem 2rem 2rem;
+            position: relative;
+            clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), transparent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        .footer-links a i {
+            font-size: 0.8rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--accent-color);
+        }
+        
+        .social-link:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(74, 111, 165, 0.2);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* تأثيرات متحركة إضافية */
+        .floating-element {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(74, 111, 165, 0.3);
+            border-radius: 50%;
+            filter: blur(10px);
+            animation: float 10s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            animation-duration: 15s;
+            background: rgba(102, 199, 244, 0.2);
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            animation-duration: 12s;
+            animation-delay: 2s;
+            background: rgba(255, 107, 107, 0.2);
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 10%;
+            left: 20%;
+            width: 120px;
+            height: 120px;
+            animation-duration: 18s;
+            animation-delay: 1s;
+            background: rgba(74, 111, 165, 0.2);
+        }
+        
+        /* تأثيرات 3D إضافية */
+        .parallax-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .parallax-element {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        /* تأثيرات للهاتف المحمول */
+        .mobile-only {
+            display: none;
+        }
+        
+        /* استجابة الصفحة */
+        @media (max-width: 1200px) {
+            .product-hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-info {
+                margin-top: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .product-image-container {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+            
+            .mobile-only {
+                display: block;
+            }
+            
+            .desktop-only {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .product-info {
+                padding: 1.5rem;
+            }
+            
+            .product-title {
+                font-size: 2rem;
+            }
+            
+            .buy-button, .cta-button {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item {
+                width: 100%;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- طبقات تأثيرات parallax -->
+    <div class="parallax-layer">
+        <div class="parallax-element" style="top: 10%; left: 5%; animation-delay: 0s;">⚙️</div>
+        <div class="parallax-element" style="top: 30%; left: 80%; animation-delay: 2s;">🤖</div>
+        <div class="parallax-element" style="top: 70%; left: 15%; animation-delay: 4s;">🔧</div>
+        <div class="parallax-element" style="top: 20%; left: 50%; animation-delay: 1s;">💡</div>
+        <div class="parallax-element" style="top: 80%; left: 70%; animation-delay: 3s;">⚡</div>
+    </div>
+    
+    <!-- عناصر عائمة -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="header-content">
+            <div class="logo">روبوتك الذكي</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="#">المميزات</a></li>
+                    <li><a href="#">المعرض</a></li>
+                    <li><a href="#">التقنية</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- قسم المنتج الرئيسي -->
+    <section class="product-container">
+        <div class="product-hero">
+            <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1642260460129-bef801920b70?q=80&w=1132&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="روبوت مكتبي ذكي" class="product-image">
+                <img src="https://images.unsplash.com/photo-1642260460129-bef801920b70?q=80&w=1132&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="روبوت مكتبي ذكي - جانب آخر" class="product-image">
+                <img src="https://images.unsplash.com/photo-1642260460129-bef801920b70?q=80&w=1132&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="روبوت مكتبي ذكي - منظر علوي" class="product-image">
+                <img src="https://images.unsplash.com/photo-1642260460129-bef801920b70?q=80&w=1132&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="روبوت مكتبي ذكي - تفاصيل" class="product-image">
+            </div>
+            
+            <div class="product-info">
+                <h1 class="product-title">روبوت مكتبي ذكي</h1>
+                <h2 class="product-subtitle">مساعدك الشخصي في العمل والمنزل</h2>
+                <p class="product-description">
+                    روبوت مكتبي ذكي بتصميم عصري وأنيق، مزود بأحدث تقنيات الذكاء الاصطناعي لمساعدتك في تنظيم عملك وحياتك اليومية. يتميز بشاشة لمس عالية الدقة، مستشعرات متطورة، وقدرة على التعلم والتكيف مع احتياجاتك. مثالي للمكاتب والمنازل الذكية.
+                </p>
+                <div class="product-price">1,499.99 ر.س</div>
+                <button class="buy-button">
+                    <i class="fas fa-robot"></i>
+                    أضف إلى السلة
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الميزات -->
+    <section class="features-section">
+        <h2 class="section-title">ميزات الروبوت</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                <h3 class="feature-title">ذكاء اصطناعي متطور</h3>
+                <p class="feature-description">
+                    يعمل الروبوت بذكاء اصطناعي متطور يمكنه التعلم من عاداتك وتقديم المساعدة الذكية في إدارة المهام والمواعيد والرد على الاستفسارات.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-microphone-alt"></i></div>
+                <h3 class="feature-title">تحكم صوتي دقيق</h3>
+                <p class="feature-description">
+                    يدعم التعرف على الأوامر الصوتية بدقة عالية مع فهم للغة العربية واللهجات المحلية. يمكنك التحكم به عن بعد باستخدام صوتك فقط.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-tasks"></i></div>
+                <h3 class="feature-title">إدارة المهام الذكية</h3>
+                <p class="feature-description">
+                    يساعدك في تنظيم جدولك اليومي، تذكيرك بالمواعيد المهمة، وإدارة قوائم المهام بفعالية مع اقتراحات ذكية لتحسين إنتاجيتك.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-home"></i></div>
+                <h3 class="feature-title">منزل ذكي متكامل</h3>
+                <p class="feature-description">
+                    يتكامل مع أجهزة المنزل الذكي للتحكم في الإضاءة، التكييف، أنظمة الأمان والترفيه المنزلي من خلال واجهة واحدة سهلة الاستخدام.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3 class="feature-title">تحليل البيانات</h3>
+                <p class="feature-description">
+                    يحلل عاداتك اليومية ويقدم تقارير وإحصاءات ذكية لمساعدتك على تحسين إنتاجيتك ونمط حياتك مع اقتراحات مخصصة لك.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="feature-title">خصوصية وأمان</h3>
+                <p class="feature-description">
+                    مزود بأحدث أنظمة الحماية والخصوصية مع تشفير كامل للبيانات. يمكنك التحكم الكامل في ما يجمعه الروبوت من معلومات.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم المعرض -->
+    <section class="gallery-section">
+        <h2 class="section-title">معرض الروبوت</h2>
+        
+        <div class="gallery-container">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1642260550228-77f50359992e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDF8fHxlbnwwfHx8fHw%3D" alt="روبوت مكتبي - منظر أمامي" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">تصميم أنيق</h3>
+                    <p class="gallery-description">تصميم عصري يناسب أي مكتب أو منزل</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1696694809606-42f097934282?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="روبوت مكتبي - تفاصيل الشاشة" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">شاشة لمس ذكية</h3>
+                    <p class="gallery-description">شاشة عالية الدقة مع واجهة سهلة الاستخدام</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1580228359538-78495cd9536a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjJ8fFNtYXJ0JTIwb2ZmaWNlJTIwcm9ib3R8ZW58MHx8MHx8fDA%3D" alt="روبوت مكتبي - التحكم الصوتي" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">تفاعل صوتي</h3>
+                    <p class="gallery-description">تحكم كامل بالأوامر الصوتية</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1593377201811-4516986cbe41?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjh8fFNtYXJ0JTIwb2ZmaWNlJTIwcm9ib3R8ZW58MHx8MHx8fDA%3D" alt="روبوت مكتبي - الإضاءة الليلية" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">إضاءة ذكية</h3>
+                    <p class="gallery-description">تأثيرات إضاءة LED مخصصة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم التقييمات -->
+    <section class="reviews-section">
+        <h2 class="section-title">آراء العملاء</h2>
+        
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="review-header">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="آمنة محمد" class="review-avatar">
+                    <div>
+                        <div class="review-user">آمنة محمد</div>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-date">15 يونيو 2023</div>
+                </div>
+                <div class="review-content">
+                    هذا الروبوت غير حياتي العملية! يساعدني في تنظيم مواعيدي، إدارة مشاريعي وحتى تذكيري بشرب الماء. التصميم أنيق جدًا ويناسب مكتبي تمامًا. الذكاء الاصطناعي دقيق جدًا في فهم الأوامر حتى مع لهجتي.
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="خالد عبدالله" class="review-avatar">
+                    <div>
+                        <div class="review-user">خالد عبدالله</div>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <div class="review-date">2 يوليو 2023</div>
+                </div>
+                <div class="review-content">
+                    اشتريت الروبوت لمكتبي وأصبح لا غنى عنه. يساعد الفريق في تنظيم الاجتماعات، تذكيرنا بالمواعيد المهمة وحتى ترجمة المحادثات مع العملاء الأجانب. الجودة عالية جدًا والتحديثات المستمرة تحسن من أدائه.
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="نورة أحمد" class="review-avatar">
+                    <div>
+                        <div class="review-user">نورة أحمد</div>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-date">22 مايو 2023</div>
+                </div>
+                <div class="review-content">
+                    روبوت رائع لمنزل ذكي! يتكامل مع كل أجهزتي المنزلية ويساعد أطفالي في دراستهم أيضًا. ما يعجبني أكثر هو الخصوصية والأمان الذي يوفره. السعر مناسب جدًا للمميزات التي يقدمها.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الأسئلة الشائعة -->
+    <section class="faq-section">
+        <h2 class="section-title">أسئلة شائعة</h2>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    ما هي لغات الروبوت المدعومة؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    يدعم الروبوت اللغة العربية الفصحى واللهجات العامية الرئيسية (الخليجية، المصرية، الشامية). كما يدعم الإنجليزية والفرنسية مع إمكانية الترجمة الفورية بينها.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    كيف يتكامل الروبوت مع المنزل الذكي؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    يتصل الروبوت لاسلكيًا مع معظم أنظمة المنزل الذكي عبر Wi-Fi أو Bluetooth أو Zigbee. يمكنه التحكم في الإضاءة، أنظمة التكييف، الكاميرات الأمنية، أجهزة الترفيه والمزيد من خلال تطبيق واحد سهل الاستخدام.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ما هي مدة شحن البطارية؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    مع الشحن الكامل، يعمل الروبوت حتى 48 ساعة في وضع الاستعداد، و8 ساعات من الاستخدام المستمر. يمكن تركه متصلاً بالشاحن بشكل دائم حيث يتميز بتقنية توقف الشحن التلقائي عند الامتلاء.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    هل يمكن تخصيص الروبوت حسب احتياجاتي؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    نعم، الروبوت مصمم للتعلم والتكيف مع عادات المستخدم. يمكنك تخصيص الأوامر الصوتية، إعدادات الخصوصية، المظهر الخارجي (من خلال أغطية قابلة للتبديل) وحتى بعض الوظائف الإضافية حسب احتياجاتك.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ما هي سياسة التحديثات والضمان؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    نقدم تحديثات مجانية للبرامج لمدة 3 سنوات. الضمان يشمل الأعطال الصناعية لمدة عامين مع إمكانية التمديد. فريق الدعم الفني متاح على مدار الساعة للمساعدة في أي استفسارات أو مشاكل فنية.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الدعوة للشراء -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2 class="cta-title">احصل على روبوتك الذكي اليوم</h2>
+            <p class="cta-description">
+                انقل تجربتك المكتبية والمنزلية إلى مستوى جديد من الذكاء والكفاءة. روبوتك الشخصي الذي يفهمك ويتعلم منك ليساعدك في تحقيق أقصى إنتاجية واستمتاع في حياتك اليومية.
+            </p>
+            <button class="cta-button">
+                <i class="fas fa-robot"></i>
+                اطلب الآن
+            </button>
+        </div>
+    </section>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>عن الشركة</h3>
+                <p>رواد في مجال الروبوتات الذكية وتقنيات الذكاء الاصطناعي، نبتكر حلولاً ذكية تجعل حياتك أسهل وأكثر إنتاجية. نؤمن بأن التكنولوجيا يجب أن تكون في خدمة الإنسان.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> مميزات الروبوت</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الخصوصية</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>خدمة العملاء</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الشحن</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الإرجاع والاستبدال</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الدعم الفني</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> طرق الدفع</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> تتبع الطلب</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>اتصل بنا</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-phone"></i> +966 12 345 6789</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> info@smartrobot.com</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> الأحد - الخميس: 8ص - 5م</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 روبوتك الذكي. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // تفعيل الأسئلة الشائعة
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // تأثيرات scroll
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            const parallaxElements = document.querySelectorAll('.parallax-element');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.1 + (index * 0.05);
+                const offset = scrollPosition * speed;
+                element.style.transform = `translateY(${offset}px) rotate(${offset}deg)`;
+            });
+        });
+        
+        // تأثيرات hover للبطاقات
+        document.querySelectorAll('.feature-card, .gallery-item, .review-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const angleX = (y - centerY) / 20;
+                const angleY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+        
+        // تأثيرات للزر الشراء
+        const buyButton = document.querySelector('.buy-button');
+        buyButton.addEventListener('click', () => {
+            buyButton.innerHTML = '<i class="fas fa-check"></i> تمت الإضافة إلى السلة';
+            buyButton.style.background = 'linear-gradient(45deg, var(--secondary-color), var(--accent-color))';
+            
+            setTimeout(() => {
+                buyButton.innerHTML = '<i class="fas fa-robot"></i> أضف إلى السلة';
+                buyButton.style.background = 'linear-gradient(45deg, var(--primary-color), var(--accent-color))';
+            }, 2000);
+            
+            // تأثير confetti
+            createConfetti();
+        });
+        
+        function createConfetti() {
+            const colors = ['#4A6FA5', '#66C7F4', '#FF6B6B', '#00F5FF', '#C0C0C0'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = -10 + 'px';
+                confetti.style.zIndex = '9999';
+                confetti.style.borderRadius = '50%';
+                confetti.style.opacity = Math.random() + 0.5;
+                
+                document.body.appendChild(confetti);
+                
+                const animationDuration = Math.random() * 3 + 2;
+                
+                confetti.animate([
+                    { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: animationDuration * 1000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.9, 1)',
+                    fill: 'forwards'
+                });
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, animationDuration * 1000);
+            }
+        }
+        
+        // تأثيرات تحميل الصفحة
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+            
+            // تأثيرات للعناصر عند التحميل
+            const elements = document.querySelectorAll('.product-image-container, .product-info, .feature-card, .gallery-item, .review-card, .faq-item, .cta-container, .footer-column');
+            
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+        
+        // تهيئة opacity و transform للعناصر قبل التحميل
+        document.querySelectorAll('.product-image-container, .product-info, .feature-card, .gallery-item, .review-card, .faq-item, .cta-container, .footer-column').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.5s ease';
+    </script>
+</body>
+</html>

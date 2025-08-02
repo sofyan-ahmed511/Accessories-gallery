@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حافظة وثائق جلد طبيعي - نوت بوك فاخر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* المتغيرات والألوان */
+        :root {
+            --primary-color: #8B5A2B;
+            --secondary-color: #3E2723;
+            --accent-color: #A1887F;
+            --light-color: #F5F5F5;
+            --dark-color: #1B1B1B;
+            --text-color: #4E342E;
+            --leather-gradient: linear-gradient(135deg, #8B5A2B 0%, #D2B48C 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* إعادة الضبط الأساسية */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        @font-face {
+            font-family: 'Cairo';
+            src: url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        /* تأثيرات جلدية */
+        .leather-texture {
+            background-image: url('https://www.transparenttextures.com/patterns/leather.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leather-texture::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 90, 43, 0.1) 0%, rgba(210, 180, 140, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        .stitching {
+            position: absolute;
+            background-image: url('https://www.transparenttextures.com/patterns/stitched-wool.png');
+            background-size: 10px;
+            opacity: 0.6;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            animation: slideDown 0.8s ease-out;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--light-color);
+            display: flex;
+            align-items: center;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--leather-gradient);
+        }
+
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-right: 2rem;
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--leather-gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .nav-icons {
+            display: flex;
+            font-size: 1.3rem;
+        }
+
+        .nav-icons a {
+            color: white;
+            margin-right: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .nav-icons a:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* المحتوى الرئيسي */
+        .container {
+            margin-top: 100px;
+            padding: 3rem 5%;
+            position: relative;
+        }
+
+        /* قسم المنتج */
+        .product-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5rem;
+            margin-bottom: 8rem;
+            position: relative;
+        }
+
+        .product-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+            animation: float 6s ease-in-out infinite;
+            background-color: #F5F5F5;
+            border-radius: 5px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+            border: 15px solid var(--secondary-color);
+            border-top-width: 30px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 20px;
+            background-color: var(--secondary-color);
+            border-radius: 5px 5px 0 0;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+            transition: var(--transition);
+        }
+
+        .badge {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: var(--leather-gradient);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(139, 90, 43, 0.3);
+            z-index: 10;
+            clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .product-details {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-title {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .product-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--leather-gradient);
+        }
+
+        .product-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .original-price {
+            font-size: 1.8rem;
+            text-decoration: line-through;
+            color: var(--accent-color);
+            margin-right: 1.5rem;
+        }
+
+        .product-description {
+            line-height: 2;
+            margin-bottom: 2.5rem;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .product-description::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            right: 0;
+            font-size: 5rem;
+            color: rgba(139, 90, 43, 0.1);
+            font-family: 'Times New Roman', serif;
+            line-height: 1;
+        }
+
+        .features {
+            margin-bottom: 3rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-right: 2rem;
+        }
+
+        .feature::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-color);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+
+        .feature i {
+            color: var(--primary-color);
+            margin-left: 15px;
+            font-size: 1.3rem;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .add-to-cart {
+            background: var(--leather-gradient);
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 0;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(139, 90, 43, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--primary-color);
+        }
+
+        .add-to-cart::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .add-to-cart:hover::before {
+            left: 100%;
+        }
+
+        .add-to-cart:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(139, 90, 43, 0.4);
+        }
+
+        .add-to-cart i {
+            margin-left: 15px;
+            font-size: 1.3rem;
+        }
+
+        .wishlist-btn {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            padding: 1.1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 0;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .wishlist-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(139, 90, 43, 0.2);
+        }
+
+        .wishlist-btn i {
+            margin-left: 10px;
+        }
+
+        /* قسم المراجعات */
+        .reviews-section {
+            margin-bottom: 8rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--leather-gradient);
+        }
+
+        .reviews-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .review-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 0;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--accent-color);
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .review-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--leather-gradient);
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .reviewer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 1.5rem;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .reviewer-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .reviewer-info .rating {
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .review-text {
+            line-height: 1.8;
+            color: var(--text-color);
+            font-size: 1.05rem;
+        }
+
+        /* قسم المواصفات */
+        .specs-section {
+            margin-bottom: 8rem;
+            position: relative;
+        }
+
+        .specs-container {
+            background-color: white;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--accent-color);
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .spec-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+
+        .spec-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--leather-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            margin-left: 1.5rem;
+            flex-shrink: 0;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(139, 90, 43, 0.3);
+        }
+
+        .spec-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .spec-content p {
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* التذييل */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5rem 5% 3rem;
+            text-align: center;
+            position: relative;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 3rem;
+            text-align: right;
+        }
+
+        .footer-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 50%;
+            height: 2px;
+            background: var(--leather-gradient);
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #ccc;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            transform: translateX(-10px);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: flex-start;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            color: #999;
+        }
+
+        /* تأثيرات التمرير */
+        .scroll-animation {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        .scroll-animation.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* التصميم المتجاوب */
+        @media (max-width: 1200px) {
+            .product-title {
+                font-size: 2.5rem;
+            }
+            
+            .product-subtitle {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 90px);
+                background-color: var(--secondary-color);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                transition: var(--transition);
+                z-index: 999;
+                border-top: 3px solid var(--primary-color);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 1.5rem 0;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .product-section {
+                gap: 3rem;
+            }
+
+            .product-title {
+                font-size: 2.2rem;
+            }
+
+            .product-price {
+                font-size: 2rem;
+            }
+
+            .original-price {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 3rem 3%;
+            }
+
+            .product-title {
+                font-size: 2rem;
+            }
+
+            .product-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .badge {
+                font-size: 0.9rem;
+                padding: 0.6rem 1.2rem;
+            }
+
+            .specs-container {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar {
+                padding: 1.2rem 3%;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-icons a {
+                margin-right: 1rem;
+                font-size: 1.1rem;
+            }
+
+            .product-title {
+                font-size: 1.8rem;
+            }
+
+            .product-price {
+                font-size: 1.8rem;
+            }
+
+            .original-price {
+                font-size: 1.3rem;
+            }
+
+            .add-to-cart, .wishlist-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+                width: 100%;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .review-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="logo">
+            <span>جلود فاخرة</span>
+            <i class="fas fa-book"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="#">المجموعات</a></li>
+            <li><a href="#">حقائب الجلود</a></li>
+            <li><a href="#">دفاتر الجلود</a></li>
+            <li><a href="#">اتصل بنا</a></li>
+        </ul>
+        <div class="nav-icons">
+            <a href="#"><i class="fas fa-search"></i></a>
+            <a href="#"><i class="fas fa-user"></i></a>
+            <a href="#"><i class="fas fa-shopping-bag"></i></a>
+        </div>
+        <div class="menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- قسم المنتج -->
+        <section class="product-section scroll-animation">
+            <div class="product-image">
+                <div class="image-wrapper">
+                    <img src="https://plus.unsplash.com/premium_photo-1711051505860-346a8b58d882?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8R2VudWluZSUyMGxlYXRoZXIlMjBkb2N1bWVudCUyMGhvbGRlcnxlbnwwfHwwfHx8MA%3D%3D" alt="حافظة وثائق جلد طبيعي" class="product-img">
+                    <div class="badge">حصري</div>
+                </div>
+            </div>
+            <div class="product-details">
+                <h1 class="product-title">حافظة وثائق جلد طبيعي</h1>
+                <h2 class="product-subtitle">نوت بوك فاخر للرجال</h2>
+                <div class="product-price">
+                    <span class="original-price">450 ر.س</span>
+                    <span>399 ر.س</span>
+                </div>
+                <p class="product-description">
+                    حافظة وثائق فاخرة مصنوعة من الجلد الطبيعي عالي الجودة، تمتاز بملمس ناعم ورائحة جلد أصيلة. مثالية لحفظ المستندات المهمة، بطاقات العمل، جوازات السفر، والنقود. تصميم أنيق يناسب الشخصية الراقية.
+                </p>
+                <div class="features">
+                    <div class="feature">
+                        <span>المادة: جلد طبيعي 100%</span>
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="feature">
+                        <span>الحجم: 20 × 12 سم</span>
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <div class="feature">
+                        <span>الألوان: بني، أسود، كحلي</span>
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="feature">
+                        <span>الجودة: يدوية الصنع</span>
+                        <i class="fas fa-hand-paper"></i>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="add-to-cart">
+                        أضف إلى السلة
+                        <i class="fas fa-shopping-bag"></i>
+                    </button>
+                    <button class="wishlist-btn">
+                        المفضلة
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المراجعات -->
+        <section class="reviews-section scroll-animation">
+            <h2 class="section-title">آراء العملاء</h2>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="reviewer">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="أحمد" class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <h4>أحمد محمد</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        الحافظة رائعة الجودة، الجلد طبيعي وتتحسن مع الاستخدام. التصميم عملي ويحتوي على جيوب متعددة. الشحن كان سريعًا والتغليف أنيق. أنصح بها بشدة لمحبي الجلود الفاخرة.
+                    </p>
+                </div>
+                <div class="review-card">
+                    <div class="reviewer">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="نورة" class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <h4>نورة عبدالعزيز</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        اشتريتها هدية لزوجي وقد أعجب بها كثيرًا. الجلد ناعم ورائحته جميلة. الحجم مناسب لحفظ المستندات والبطاقات. التفاصيل الدقيقة تدل على جودة التصنيع. سعرها مناسب للجودة المقدمة.
+                    </p>
+                </div>
+                <div class="review-card">
+                    <div class="reviewer">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="خالد" class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <h4>خالد سليمان</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        جودة التصنيع ممتازة والجلد سميك ومتين. التصميم كلاسيكي ويناسب الاستخدام اليومي. العيب الوحيد هو أن اللون يختلف قليلاً عن الصورة، لكنه جميل أيضًا. عمومًا منتج يستحق الثمن.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المواصفات -->
+        <section class="specs-section scroll-animation">
+            <h2 class="section-title">مواصفات المنتج</h2>
+            <div class="specs-container">
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <div class="spec-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <div class="spec-content">
+                            <h4>نوع الجلد</h4>
+                            <p>جلد طبيعي 100% من أصل حيواني، معالج بالطرق التقليدية</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-icon">
+                            <i class="fas fa-ruler"></i>
+                        </div>
+                        <div class="spec-content">
+                            <h4>الأبعاد</h4>
+                            <p>20 سم طول × 12 سم عرض × 2 سم سماكة عند الإغلاق</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-icon">
+                            <i class="fas fa-weight-hanging"></i>
+                        </div>
+                        <div class="spec-content">
+                            <h4>الوزن</h4>
+                            <p>250 جرام (خفيف الوزن وسهل الحمل)</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div class="spec-content">
+                            <h4>التشطيبات</h4>
+                            <p>حافة مقطوعة يدويًا، خياطة يدوية متينة، زوايا مدورة</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="spec-content">
+                            <h4>التقسيم الداخلي</h4>
+                            <p>3 جيوب داخلية، جيب شفاف للبطاقة، جيب سري، حامل قلم</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="spec-content">
+                            <h4>نظام الإغلاق</h4>
+                            <p>شريط مطاطي أنيق يحافظ على شكل الحافظة عند الإغلاق</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div class="spec-content">
+                            <h4>بلد المنشأ</h4>
+                            <p>إيطاليا - مصنوعة يدويًا بواسطة حرفيين مهرة</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="spec-content">
+                            <h4>الضمان</h4>
+                            <p>ضمان لمدة عام ضد عيوب الصنعة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن المتجر</h3>
+                <p>متخصصون في منتجات الجلود الفاخرة منذ 1995، نقدم منتجات عالية الجودة مصنوعة يدويًا باحترافية.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-snapchat"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#">شروط الاستخدام</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">سياسة الإرجاع</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>اتصل بنا</h3>
+                <p><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</p>
+                <p><i class="fas fa-phone"></i> 920000000</p>
+                <p><i class="fas fa-envelope"></i> info@leather-store.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 متجر الجلود الفاخرة. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // قائمة التنقل للجوال
+        const menuBtn = document.querySelector('.menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.innerHTML = navLinks.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // تأثيرات التمرير
+        const scrollElements = document.querySelectorAll('.scroll-animation');
+
+        const elementInView = (el) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (
+                elementTop <= (window.innerHeight || document.documentElement.clientHeight) * 0.8
+            );
+        };
+
+        const displayScrollElement = (element) => {
+            element.classList.add('animated');
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+
+        window.addEventListener('scroll', () => {
+            handleScrollAnimation();
+        });
+
+        // تشغيل التحقق عند التحميل للعناصر المرئية بالفعل
+        document.addEventListener('DOMContentLoaded', () => {
+            handleScrollAnimation();
+        });
+
+        // تأثير عند النقر على زر الشراء
+        const addToCartBtn = document.querySelector('.add-to-cart');
+
+        addToCartBtn.addEventListener('click', () => {
+            addToCartBtn.innerHTML = '<i class="fas fa-check"></i> تمت الإضافة';
+            addToCartBtn.style.background = 'linear-gradient(135deg, #2ecc71 0%, #27ae60 100%)';
+            
+            setTimeout(() => {
+                addToCartBtn.innerHTML = 'أضف إلى السلة <i class="fas fa-shopping-bag"></i>';
+                addToCartBtn.style.background = 'var(--leather-gradient)';
+            }, 2000);
+        });
+
+        // تأثير العائمة لصورة المنتج
+        const imageWrapper = document.querySelector('.image-wrapper');
+        
+        imageWrapper.addEventListener('mousemove', (e) => {
+            const xAxis = (imageWrapper.offsetWidth / 2 - e.offsetX) / 15;
+            const yAxis = (imageWrapper.offsetHeight / 2 - e.offsetY) / 15;
+            imageWrapper.style.transform = `rotateY(${-xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        imageWrapper.addEventListener('mouseleave', () => {
+            imageWrapper.style.transform = 'rotateY(0) rotateX(0)';
+            imageWrapper.style.animation = 'float 6s ease-in-out infinite';
+        });
+
+        imageWrapper.addEventListener('mouseenter', () => {
+            imageWrapper.style.animation = 'none';
+        });
+    </script>
+</body>
+</html>

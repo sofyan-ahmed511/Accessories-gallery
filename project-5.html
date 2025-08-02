@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصباح لومينارا الذهبي - إضاءة فاخرة لمكتبك</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        .product-header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 100%);
+            color: white;
+            padding: 0.5rem 5%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .product-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f0c14b;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #f0c14b;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .nav-icons i {
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .nav-icons i:hover {
+            color: #f0c14b;
+        }
+        
+        .product-breadcrumb {
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            color: #b0b0b0;
+        }
+        
+        .product-breadcrumb .current {
+            color: #f0c14b;
+            font-weight: 600;
+        }
+        
+        /* Main Container */
+        .product-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        /* Gallery Section */
+        .product-gallery {
+            position: relative;
+        }
+        
+        .gallery-thumbnails {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .thumbnail:hover {
+            border-color: #f0c14b;
+        }
+        
+        .thumbnail.active {
+            border-color: #f0c14b;
+            box-shadow: 0 0 10px rgba(240, 193, 75, 0.5);
+        }
+        
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-main {
+            margin-right: 100px;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-main img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .image-zoom {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .image-zoom:hover {
+            background: rgba(0, 0, 0, 0.9);
+        }
+        
+        .image-zoom i {
+            margin-left: 5px;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .gallery-badge span {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .best-seller {
+            background: #f0c14b;
+            color: #1a1a1a;
+        }
+        
+        .eco-friendly {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .gallery-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .wishlist-btn, .share-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .wishlist-btn {
+            background: #f8f8f8;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+        
+        .wishlist-btn:hover {
+            background: #f0f0f0;
+            color: #d32f2f;
+            border-color: #d32f2f;
+        }
+        
+        .share-btn {
+            background: #1a1a1a;
+            color: white;
+        }
+        
+        .share-btn:hover {
+            background: #333;
+        }
+        
+        /* Product Info Section */
+        .product-info {
+            padding: 1rem;
+        }
+        
+        .product-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        
+        .product-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stars {
+            color: #f0c14b;
+            font-size: 1.1rem;
+        }
+        
+        .rating-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            margin: 2rem 0;
+        }
+        
+        .current-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        
+        .original-price {
+            font-size: 1.5rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 1rem;
+        }
+        
+        .discount-badge {
+            background: #d32f2f;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .product-color-options {
+            margin: 2rem 0;
+        }
+        
+        .color-options-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-option.selected {
+            border-color: #1a1a1a;
+            box-shadow: 0 0 0 2px white, 0 0 0 4px #1a1a1a;
+        }
+        
+        .color-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #F5D78E 100%);
+        }
+        
+        .color-silver {
+            background: linear-gradient(135deg, #C0C0C0 0%, #F0F0F0 100%);
+        }
+        
+        .color-black {
+            background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+        }
+        
+        .product-quantity {
+            margin: 2rem 0;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background: #f8f8f8;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background: #f0f0f0;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+        
+        .add-to-cart, .buy-now {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .add-to-cart {
+            background: #f0c14b;
+            color: #1a1a1a;
+        }
+        
+        .add-to-cart:hover {
+            background: #e6b73f;
+        }
+        
+        .buy-now {
+            background: #1a1a1a;
+            color: white;
+        }
+        
+        .buy-now:hover {
+            background: #333;
+        }
+        
+        .delivery-info {
+            background: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .delivery-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .delivery-title i {
+            color: #4CAF50;
+        }
+        
+        .delivery-options {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .delivery-option i {
+            color: #666;
+        }
+        
+        /* Product Details Section */
+        .product-details {
+            grid-column: span 2;
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+        }
+        
+        .details-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .details-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 3px;
+            background: #f0c14b;
+        }
+        
+        .details-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .details-column ul {
+            list-style-type: none;
+        }
+        
+        .details-column li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            min-width: 150px;
+            color: #555;
+        }
+        
+        .detail-value {
+            color: #1a1a1a;
+        }
+        
+        /* Features Section */
+        .product-features {
+            grid-column: span 2;
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #f0c14b;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #1a1a1a;
+        }
+        
+        .feature-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* Testimonials Section */
+        .product-testimonials {
+            grid-column: span 2;
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .testimonial-card {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #f0c14b;
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .testimonial-user {
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        
+        .testimonial-rating {
+            color: #f0c14b;
+            margin-top: 0.3rem;
+        }
+        
+        .testimonial-text {
+            color: #555;
+            font-style: italic;
+        }
+        
+        /* Footer */
+        .product-footer {
+            background: #1a1a1a;
+            color: #e0e0e0;
+            padding: 3rem 5%;
+            margin-top: 4rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background: #f0c14b;
+        }
+        
+        .footer-column ul {
+            list-style-type: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #f0c14b;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .footer-social a:hover {
+            background: #f0c14b;
+            color: #1a1a1a;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-thumbnails {
+                flex-direction: row;
+                position: static;
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            .gallery-main {
+                margin-right: 0;
+            }
+            
+            .details-content, .features-grid, .testimonials-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .product-nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="product-header">
+        <nav class="product-nav">
+            <a href="#" class="logo">Luminara</a>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="#">المتجر</a>
+                <a href="#">المجموعات</a>
+                <a href="#">عن الشركة</a>
+                <a href="#">اتصل بنا</a>
+            </div>
+            <div class="nav-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-user"></i>
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="product-container">
+        <section class="product-gallery">
+            <div class="gallery-thumbnails">
+                <div class="thumbnail active"><img src="https://images.unsplash.com/photo-1627212103529-75f2d16b00a3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="مصباح لومينارا من الجانب"></div>
+                <div class="thumbnail"><img src="https://images.unsplash.com/photo-1587386241957-300248e4ff27?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8RGlzdGluY3RpdmUlMjBkZXNrJTIwbGFtcCUyMHdpdGglMjBhJTIwbHV4dXJpb3VzJTIwZGVzaWdufGVufDB8fDB8fHww" alt="مصباح لومينارا مضاء"></div>
+                <div class="thumbnail"><img src="https://images.unsplash.com/photo-1645454720244-29f8e894f662?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDV8fHxlbnwwfHx8fHw%3D" alt="تفاصيل قاعدة المصباح"></div>
+                <div class="thumbnail"><img src="https://plus.unsplash.com/premium_photo-1681412205381-c0e9681bcbb8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDUyfHx8ZW58MHx8fHx8" alt="المصباح على المكتب"></div>
+                <div class="thumbnail"><img src="https://images.unsplash.com/photo-1624116225918-48f7dfd8abef?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDIzfHx8ZW58MHx8fHx8" alt="مقارنة حجم المصباح"></div>
+            </div>
+            <div class="gallery-main">
+                <img src="https://images.unsplash.com/photo-1627212103529-75f2d16b00a3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="مصباح لومينارا الذهبي" id="main-image">
+                <div class="image-zoom">
+                    <i class="fas fa-search-plus"></i> تكبير الصورة
+                </div>
+                <div class="gallery-badge">
+                    <span class="best-seller">الأكثر مبيعاً</span>
+                    <span class="eco-friendly">صديق للبيئة</span>
+                </div>
+            </div>
+            <div class="gallery-actions">
+                <button class="wishlist-btn"><i class="far fa-heart"></i> حفظ في المفضلة</button>
+                <button class="share-btn"><i class="fas fa-share-alt"></i> مشاركة المنتج</button>
+            </div>
+        </section>
+
+        <section class="product-info">
+            <h1 class="product-title">مصباح لومينارا الذهبي المكتبي الفاخر</h1>
+            <div class="product-subtitle">إضاءة ذكية بتصميم عصري أنيق</div>
+            
+            <div class="product-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <span class="rating-count">(124 تقييم)</span>
+            </div>
+            
+            <div class="product-price">
+                <span class="original-price">1,299 ر.س</span>
+                <span class="current-price">999 ر.س</span>
+                <span class="discount-badge">23% خصم</span>
+            </div>
+            
+            <div class="product-color-options">
+                <div class="color-options-title">اللون:</div>
+                <div class="color-options">
+                    <div class="color-option color-gold selected"></div>
+                    <div class="color-option color-silver"></div>
+                    <div class="color-option color-black"></div>
+                </div>
+            </div>
+            
+            <div class="product-quantity">
+                <div class="quantity-selector">
+                    <span>الكمية:</span>
+                    <button class="quantity-btn minus">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1" max="10">
+                    <button class="quantity-btn plus">+</button>
+                </div>
+            </div>
+            
+            <div class="product-actions">
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> أضف إلى السلة</button>
+                <button class="buy-now"><i class="fas fa-bolt"></i> اشتر الآن</button>
+            </div>
+            
+            <div class="delivery-info">
+                <div class="delivery-title">
+                    <i class="fas fa-truck"></i>
+                    <span>خيارات التوصيل</span>
+                </div>
+                <div class="delivery-options">
+                    <div class="delivery-option">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>توصيل سريع خلال 2-3 أيام</span>
+                    </div>
+                    <div class="delivery-option">
+                        <i class="fas fa-store"></i>
+                        <span>استلام من المعرض</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-details">
+            <h2 class="details-title">تفاصيل المنتج</h2>
+            <div class="details-content">
+                <div class="details-column">
+                    <ul>
+                        <li>
+                            <span class="detail-label">الماركة:</span>
+                            <span class="detail-value">لومينارا</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">النوع:</span>
+                            <span class="detail-value">مصباح مكتبي LED</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">الارتفاع:</span>
+                            <span class="detail-value">45 سم</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">العرض:</span>
+                            <span class="detail-value">25 سم</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">الوزن:</span>
+                            <span class="detail-value">1.8 كجم</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="details-column">
+                    <ul>
+                        <li>
+                            <span class="detail-label">اللون:</span>
+                            <span class="detail-value">ذهبي / فضي / أسود</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">الطاقة:</span>
+                            <span class="detail-value">9 واط (LED)</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">درجة حرارة اللون:</span>
+                            <span class="detail-value">3000K (أبيض دافئ)</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">المواد:</span>
+                            <span class="detail-value">معدن + زجاج</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">الضمان:</span>
+                            <span class="detail-value">3 سنوات</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-features">
+            <h2 class="details-title">ميزات استثنائية</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3 class="feature-title">إضاءة ذكية</h3>
+                    <p class="feature-desc">تقنية LED المتطورة توفر إضاءة دافئة بدون إجهاد للعين مع توفير في الطاقة يصل إلى 80%</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3 class="feature-title">تحكم متعدد</h3>
+                    <p class="feature-desc">زر تحكم لضبط سطوع الإضاءة من 10% إلى 100% مع حفظ آخر إعداداتك</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="feature-title">تصميم فاخر</h3>
+                    <p class="feature-desc">تصميم عصري أنيق من المعدن المطلي بالذهب عيار 24 مع تفاصيل زجاجية عالية الجودة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">سهولة التركيب</h3>
+                    <p class="feature-desc">تركيب بسيط خلال دقائق بدون حاجة لأدوات أو خبرة تقنية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">حماية متكاملة</h3>
+                    <p class="feature-desc">حماية من تقلبات الجهد الكهربائي ومن السخونة الزائدة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="feature-title">صديق للبيئة</h3>
+                    <p class="feature-desc">خالي من المواد الضارة ومعتمد من منظمات الحفاظ على البيئة</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-testimonials">
+            <h2 class="details-title">آراء العملاء</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="سارة محمد" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-user">سارة محمد</div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        المصباح رائع جداً ويضيف لمسة فاخرة لمكتبي. الإضاءة مريحة للعين أثناء العمل لساعات طويلة. الشحن كان سريعاً والتغليف أنيق جداً.
+                    </p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="أحمد خالد" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-user">أحمد خالد</div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        التصميم جميل جداً والجودة عالية. السعر مناسب للمنتج. أنصح الجميع بهذا المصباح الفاخر.
+                    </p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="نورة عبدالله" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-user">نورة عبدالله</div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        اشتريت المصباح هدية لزوجي وهو معجب به جداً. الإضاءة قابلة للتعديل والتصميم أنيق جداً. شكراً لكم!
+                    </p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="فيصل راشد" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-user">فيصل راشد</div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        المنتج جيد بشكل عام لكن السعر مرتفع قليلاً. أتمنى لو كان هناك خيارات ألوان أكثر.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="product-footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>لومينارا</h3>
+                <ul>
+                    <li><a href="#">عن الشركة</a></li>
+                    <li><a href="#">معارضنا</a></li>
+                    <li><a href="#">وظائف</a></li>
+                    <li><a href="#">أخبارنا</a></li>
+                    <li><a href="#">علاقات المستثمرين</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>خدمة العملاء</h3>
+                <ul>
+                    <li><a href="#">اتصل بنا</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">الشحن والتوصيل</a></li>
+                    <li><a href="#">سياسة الإرجاع</a></li>
+                    <li><a href="#">دليل الأحجام</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>المساعدة</h3>
+                <ul>
+                    <li><a href="#">حسابي</a></li>
+                    <li><a href="#">تتبع الطلب</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">الدفع الآمن</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>اشترك في نشرتنا</h3>
+                <p>اشترك لتصلك أحدث العروض والتخفيضات مباشرة إلى بريدك الإلكتروني</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="بريدك الإلكتروني">
+                    <button type="submit">اشترك</button>
+                </form>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-snapchat"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2023 لومينارا. جميع الحقوق محفوظة. تصميم وتطوير <a href="#">فريق لومينارا</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Gallery Image Switching
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const mainImage = document.getElementById('main-image');
+        
+        thumbnails.forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                // Remove active class from all thumbnails
+                thumbnails.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked thumbnail
+                this.classList.add('active');
+                // Change main image
+                const newSrc = this.querySelector('img').src.replace('-thumb', '-main');
+                mainImage.src = newSrc;
+            });
+        });
+        
+        // Quantity Selector
+        const minusBtn = document.querySelector('.quantity-btn.minus');
+        const plusBtn = document.querySelector('.quantity-btn.plus');
+        const quantityInput = document.querySelector('.quantity-input');
+        
+        minusBtn.addEventListener('click', function() {
+            let value = parseInt(quantityInput.value);
+            if (value > 1) {
+                quantityInput.value = value - 1;
+            }
+        });
+        
+        plusBtn.addEventListener('click', function() {
+            let value = parseInt(quantityInput.value);
+            if (value < 10) {
+                quantityInput.value = value + 1;
+            }
+        });
+        
+        // Color Selection
+        const colorOptions = document.querySelectorAll('.color-option');
+        
+        colorOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                colorOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+        
+        // Zoom Image
+        const zoomBtn = document.querySelector('.image-zoom');
+        
+        zoomBtn.addEventListener('click', function() {
+            mainImage.style.transform = mainImage.style.transform === 'scale(1.5)' ? 'scale(1)' : 'scale(1.5)';
+            mainImage.style.transformOrigin = 'center center';
+            mainImage.style.transition = 'transform 0.3s ease';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مزهرية رخامية مكتبية - تحفة فنية تزين مكاتبك</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #C0B8B0; /* لون رخامي فاتح */
+            --secondary-color: #8B786D; /* بني رخامي */
+            --accent-color: #D4AF37; /* ذهبي */
+            --dark-color: #121212; /* أسود داكن جداً */
+            --light-color: #F5F5F5;
+            --marble-pattern: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.1) 100%);
+            --glow-effect: 0 0 15px rgba(192, 184, 176, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+        
+        /* تصميم أنيق للشريط العلوي */
+        header {
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--secondary-color) 100%);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--glow-effect);
+            border-bottom: 1px solid var(--accent-color);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--marble-pattern);
+            opacity: 0.1;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(192, 184, 176, 0.5);
+            letter-spacing: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+        
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* تصميم المنتج الرئيسي */
+        .product-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+        
+        .product-hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .product-hero::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.1;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .product-hero::after {
+            content: "";
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1;
+            z-index: -1;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-20px) translateX(20px); }
+        }
+        
+        .product-image-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            transform-style: preserve-3d;
+            animation: rotate3d 30s infinite linear;
+            flex-shrink: 0;
+        }
+        
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(10deg); }
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            filter: drop-shadow(0 0 20px rgba(192, 184, 176, 0.3));
+        }
+        
+        .product-image:nth-child(1) {
+            transform: rotateY(0deg) translateZ(100px);
+        }
+        
+        .product-image:nth-child(2) {
+            transform: rotateY(90deg) translateZ(100px);
+        }
+        
+        .product-image:nth-child(3) {
+            transform: rotateY(180deg) translateZ(100px);
+        }
+        
+        .product-image:nth-child(4) {
+            transform: rotateY(270deg) translateZ(100px);
+        }
+        
+        .product-info {
+            max-width: 600px;
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--secondary-color);
+            box-shadow: 0 0 30px rgba(139, 120, 109, 0.2), inset 0 0 20px rgba(139, 120, 109, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-info::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--marble-pattern);
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .product-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(192, 184, 176, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .product-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-color), transparent);
+            border-radius: 3px;
+        }
+        
+        .product-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+        
+        .product-description {
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            color: rgba(245, 245, 245, 0.9);
+        }
+        
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-price::before {
+            content: "";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            margin-left: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .buy-button {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            color: var(--dark-color);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(139, 120, 109, 0.4);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid var(--accent-color);
+        }
+        
+        .buy-button::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .buy-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 120, 109, 0.6);
+            color: var(--accent-color);
+        }
+        
+        .buy-button:hover::before {
+            left: 100%;
+        }
+        
+        .buy-button i {
+            font-size: 1.5rem;
+        }
+        
+        /* قسم الميزات بتصميم أنيق */
+        .features-section {
+            width: 100%;
+            padding: 4rem 2rem;
+            position: relative;
+            margin-top: 3rem;
+        }
+        
+        .features-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(139, 120, 109, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::before, .section-title::after {
+            content: "✧";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+        
+        .section-title::before {
+            right: calc(100% + 15px);
+        }
+        
+        .section-title::after {
+            left: calc(100% + 15px);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 2rem;
+            border: 1px solid var(--secondary-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(139, 120, 109, 0.2);
+            border-color: var(--accent-color);
+        }
+        
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--marble-pattern);
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .feature-description {
+            line-height: 1.7;
+            color: rgba(245, 245, 245, 0.8);
+        }
+        
+        /* قسم معرض المنتج */
+        .gallery-section {
+            width: 100%;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+        
+        .gallery-item {
+            width: 300px;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--secondary-color);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 15px 35px rgba(139, 120, 109, 0.4);
+            border-color: var(--accent-color);
+        }
+        
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 120, 109, 0.2) 0%, transparent 70%);
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(transparent, rgba(18, 18, 18, 0.9));
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        .gallery-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .gallery-description {
+            font-size: 0.9rem;
+            color: rgba(245, 245, 245, 0.8);
+        }
+        
+        /* قسم التقييمات */
+        .reviews-section {
+            width: 100%;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .review-card {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(139, 120, 109, 0.2);
+            border-color: var(--accent-color);
+        }
+        
+        .review-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-color), var(--primary-color));
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            margin-left: 1rem;
+        }
+        
+        .review-user {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .review-stars {
+            color: var(--accent-color);
+            margin-right: auto;
+            font-size: 1rem;
+        }
+        
+        .review-date {
+            font-size: 0.8rem;
+            color: rgba(245, 245, 245, 0.6);
+        }
+        
+        .review-content {
+            line-height: 1.7;
+            padding-right: 1rem;
+            color: rgba(245, 245, 245, 0.9);
+        }
+        
+        /* قسم الأسئلة الشائعة */
+        .faq-section {
+            width: 100%;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid var(--secondary-color);
+        }
+        
+        .faq-item:hover {
+            border-color: var(--accent-color);
+        }
+        
+        .faq-question {
+            background: rgba(18, 18, 18, 0.8);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: rgba(18, 18, 18, 0.9);
+            color: var(--accent-color);
+        }
+        
+        .faq-answer {
+            background: rgba(18, 18, 18, 0.6);
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            line-height: 1.7;
+            color: rgba(245, 245, 245, 0.8);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+        
+        .faq-toggle {
+            transition: transform 0.3s ease;
+            color: var(--accent-color);
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        /* قسم الدعوة للشراء */
+        .cta-section {
+            width: 100%;
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(139, 120, 109, 0.1) 0%, rgba(18, 18, 18, 0.9) 100%);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            border-top: 1px solid var(--accent-color);
+            border-bottom: 1px solid var(--accent-color);
+        }
+        
+        .cta-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--marble-pattern);
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(192, 184, 176, 0.3);
+        }
+        
+        .cta-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            color: rgba(245, 245, 245, 0.9);
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            color: var(--dark-color);
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(139, 120, 109, 0.5);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            z-index: 1;
+            border: 1px solid var(--accent-color);
+        }
+        
+        .cta-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 120, 109, 0.7);
+            color: var(--accent-color);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background: linear-gradient(to top, rgba(18, 18, 18, 0.95), rgba(18, 18, 18, 0.8));
+            padding: 4rem 2rem 2rem;
+            position: relative;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+            border-top: 1px solid var(--accent-color);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-color), transparent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: rgba(245, 245, 245, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        .footer-links a i {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(192, 184, 176, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--primary-color);
+            border: 1px solid var(--secondary-color);
+        }
+        
+        .social-link:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(139, 120, 109, 0.2);
+            color: rgba(245, 245, 245, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* تأثيرات متحركة إضافية */
+        .floating-element {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(192, 184, 176, 0.1);
+            border-radius: 50%;
+            filter: blur(10px);
+            animation: float 10s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            animation-duration: 15s;
+            background: rgba(139, 120, 109, 0.1);
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            animation-duration: 12s;
+            animation-delay: 2s;
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 10%;
+            left: 20%;
+            width: 120px;
+            height: 120px;
+            animation-duration: 18s;
+            animation-delay: 1s;
+            background: rgba(192, 184, 176, 0.1);
+        }
+        
+        /* تأثيرات 3D إضافية */
+        .parallax-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .parallax-element {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        /* تأثيرات للهاتف المحمول */
+        .mobile-only {
+            display: none;
+        }
+        
+        /* استجابة الصفحة */
+        @media (max-width: 1200px) {
+            .product-hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-info {
+                margin-top: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .product-image-container {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+            
+            .mobile-only {
+                display: block;
+            }
+            
+            .desktop-only {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .product-info {
+                padding: 1.5rem;
+            }
+            
+            .product-title {
+                font-size: 2rem;
+            }
+            
+            .buy-button, .cta-button {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item {
+                width: 100%;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- طبقات تأثيرات parallax -->
+    <div class="parallax-layer">
+        <div class="parallax-element" style="top: 10%; left: 5%; animation-delay: 0s;">✧</div>
+        <div class="parallax-element" style="top: 30%; left: 80%; animation-delay: 2s;">✦</div>
+        <div class="parallax-element" style="top: 70%; left: 15%; animation-delay: 4s;">✧</div>
+        <div class="parallax-element" style="top: 20%; left: 50%; animation-delay: 1s;">✦</div>
+        <div class="parallax-element" style="top: 80%; left: 70%; animation-delay: 3s;">✧</div>
+    </div>
+    
+    <!-- عناصر عائمة -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="header-content">
+            <div class="logo">رخاميات</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="#">المجموعات</a></li>
+                    <li><a href="#">المعرض</a></li>
+                    <li><a href="#">عنّا</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- قسم المنتج الرئيسي -->
+    <section class="product-container">
+        <div class="product-hero">
+            <div class="product-image-container">
+                <img src="https://plus.unsplash.com/premium_photo-1676654936049-fdd1b3b36777?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="مزهرية رخامية مكتبية" class="product-image">
+                <img src="https://plus.unsplash.com/premium_photo-1676654936049-fdd1b3b36777?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="مزهرية رخامية مكتبية - جانب آخر" class="product-image">
+                <img src="https://plus.unsplash.com/premium_photo-1676654936049-fdd1b3b36777?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="مزهرية رخامية مكتبية - منظر علوي" class="product-image">
+                <img src="https://plus.unsplash.com/premium_photo-1676654936049-fdd1b3b36777?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="مزهرية رخامية مكتبية - تفاصيل" class="product-image">
+            </div>
+            
+            <div class="product-info">
+                <h1 class="product-title">مزهرية رخامية مكتبية</h1>
+                <h2 class="product-subtitle">تحفة فنية تزين مكاتبك وبيوتك</h2>
+                <p class="product-description">
+                    مزهرية رخامية فاخرة مصنوعة يدويًا من أجود أنواع الرخام الطبيعي. تتميز بتصميم أنيق وعصري يناسب جميع الديكورات، مع تفاصيل دقيقة تبرز جمال الخطوط الطبيعية للرخام. مثالية لتزيين المكاتب، طاولات الاجتماعات، أو كهدية فاخرة.
+                </p>
+                <div class="product-price">599.99 ر.س</div>
+                <button class="buy-button">
+                    <i class="fas fa-shopping-cart"></i>
+                    أضف إلى السلة
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الميزات -->
+    <section class="features-section">
+        <h2 class="section-title">ميزات المزهرية</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-mountain"></i></div>
+                <h3 class="feature-title">رخام طبيعي 100%</h3>
+                <p class="feature-description">
+                    مصنوعة من رخام طبيعي عالي الجودة، مع الحفاظ على العروق الطبيعية التي تضفي جمالاً فريداً على كل قطعة.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-hand-paper"></i></div>
+                <h3 class="feature-title">صناعة يدوية</h3>
+                <p class="feature-description">
+                    كل مزهرية مصنوعة يدويًا بدقة عالية بواسطة حرفيين مهرة، مما يضمن جودة وتفرد كل قطعة.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-ruler-combined"></i></div>
+                <h3 class="feature-title">أبعاد مثالية</h3>
+                <p class="feature-description">
+                    ارتفاع 25 سم وعرض 15 سم، أبعاد مثالية للمكاتب والطاولات دون أن تشغل مساحة كبيرة.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-weight"></i></div>
+                <h3 class="feature-title">ثبات وقوة</h3>
+                <p class="feature-description">
+                    وزن مثالي يمنع الانقلاب، مع قاعدة عريضة تضمن ثبات المزهرية حتى عند ملئها بالماء.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                <h3 class="feature-title">ألوان طبيعية</h3>
+                <p class="feature-description">
+                    متوفرة بعدة ألوان طبيعية للرخام (أبيض، كريمي، رمادي، أسود) لتناسب جميع الأذواق والديكورات.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-medal"></i></div>
+                <h3 class="feature-title">جودة فاخرة</h3>
+                <p class="feature-description">
+                    سطح مصقول بمهارة لملمس ناعم كالحرير، مقاوم للخدوش والبقع، مع تلميع نهائي يبرز جمال الرخام.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم المعرض -->
+    <section class="gallery-section">
+        <h2 class="section-title">معرض المزهرية</h2>
+        
+        <div class="gallery-container">
+            <div class="gallery-item">
+                <img src="https://plus.unsplash.com/premium_photo-1676654935753-aba9359651a2?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDF8fHxlbnwwfHx8fHw%3D" alt="مزهرية رخامية - منظر أمامي" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">تصميم أنيق</h3>
+                    <p class="gallery-description">خطوط رخامية طبيعية بتصميم عصري</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://plus.unsplash.com/premium_photo-1676654935534-e8cfff4c40df?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDZ8fHxlbnwwfHx8fHw%3D" alt="مزهرية رخامية - تفاصيل الرخام" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">تفاصيل فاخرة</h3>
+                    <p class="gallery-description">عروق رخامية طبيعية بلمسة نهائية مصقولة</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://plus.unsplash.com/premium_photo-1676654935950-b46dff085a63?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDd8fHxlbnwwfHx8fHw%3D" alt="مزهرية رخامية - مع نباتات" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">استخدام عملي</h3>
+                    <p class="gallery-description">مثالية للزهور الطبيعية أو الاصطناعية</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://plus.unsplash.com/premium_photo-1676654936208-b32a65ed9738?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDl8fHxlbnwwfHx8fHw%3D" alt="مزهرية رخامية - في مكتب" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">ديكور مكتبي</h3>
+                    <p class="gallery-description">إضافة أنيقة لمكتبك أو غرفة معيشتك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم التقييمات -->
+    <section class="reviews-section">
+        <h2 class="section-title">آراء العملاء</h2>
+        
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="review-header">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="آمنة محمد" class="review-avatar">
+                    <div>
+                        <div class="review-user">آمنة محمد</div>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-date">15 يونيو 2023</div>
+                </div>
+                <div class="review-content">
+                    المزهرية أجمل مما توقعتها! الرخام بجودة عالية جدًا والتلميع ناعم كالحرير. الخطوط الطبيعية للرخام تضيف لمسة فنية رائعة. حجمها مثالي لمكتبي وتضفي عليه لمسة أنيقة. الشحن كان سريعًا والتغليف متقن جدًا.
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="خالد عبدالله" class="review-avatar">
+                    <div>
+                        <div class="review-user">خالد عبدالله</div>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <div class="review-date">2 يوليو 2023</div>
+                </div>
+                <div class="review-content">
+                    اشتريت المزهرية كهدية لزوجتي في عيد زواجنا وكانت سعيدة جدًا بها. التصميم عصري والجودة ممتازة. الوزن يعطيها ثباتًا جيدًا على الطاولة. السعر مناسب جدًا لمثل هذه الجودة الفاخرة. أوصي بها لكل من يبحث عن لمسة أناقة لمكتبه أو منزله.
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="نورة أحمد" class="review-avatar">
+                    <div>
+                        <div class="review-user">نورة أحمد</div>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-date">22 مايو 2023</div>
+                </div>
+                <div class="review-content">
+                    كمصممة ديكور، أجد هذه المزهرية إضافة مثالية لأي مساحة. تتناغم مع جميع الأساليب الديكورية من الكلاسيكي إلى العصري. الرخام مقاوم للبقع وسهل التنظيف. الحرفية اليدوية واضحة في كل التفاصيل. اشتريت قطعتين وسأطلب المزيد لأصدقائي.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الأسئلة الشائعة -->
+    <section class="faq-section">
+        <h2 class="section-title">أسئلة شائعة</h2>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    هل يمكن استخدام المزهرية للماء والنباتات الطبيعية؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    نعم، المزهرية مصممة لتتحمل الماء والنباتات الطبيعية. الرخام معالج بمادة عازلة تمنع تسرب الماء مع الحفاظ على المظهر الطبيعي. ننصح بعدم ترك الماء لفترات طويلة جدًا للحفاظ على جودة السطح المصقول.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ما هي أنواع الرخام المتوفرة؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    نوفر أربعة أنواع رئيسية: رخام أبيض كارارا (بخطوط رمادية ناعمة)، رخام كريمي (بيج فاتح)، رخام رمادي (بخطوط بيضاء)، ورخام أسود (بخطوط ذهبية). كل نوع له عروق طبيعية فريدة تضمن أن كل قطعة هي تحفة فنية متفردة.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    كيف يتم تنظيف المزهرية الرخامية؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    للتنظيف اليومي، استخدم قطعة قماش ناعمة مبللة قليلاً بالماء الفاتر. يمكن استخدام صابون لطيف خال من الأحماض للبقع الصعبة. تجنب المنظفات الكاشطة أو الحمضية. لجعل الرخام يلمع، يمكن استخدام شمع الرخام الخاص مرة كل بضعة أشهر.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ما هي مدة الشحن المتوقعة؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    مدة الشحن تتراوح بين 3-5 أيام عمل داخل المملكة العربية السعودية. للدول الأخرى، تتراوح بين 7-14 يوم عمل حسب الوجهة. كل مزهرية تغلف بعناية فائقة في صندوق مبطن لضمان وصولها بحالة ممتازة.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    هل يمكن الحصول على مزهرية مخصصة؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    نعم، نوفر خدمة التخصيص حسب الطلب. يمكنك اختيار نوع الرخام، الأبعاد، وشكل المزهرية. مدة التصنيع تتراوح بين 2-4 أسابيع حسب التعقيد. يرجى التواصل مع فريق خدمة العملاء لمعرفة التفاصيل والأسعار.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الدعوة للشراء -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2 class="cta-title">أضف لمسة أناقة إلى مساحتك</h2>
+            <p class="cta-description">
+                مزهرية رخامية فاخرة تجمع بين جمال الطبيعة وأناقة التصميم. قطعة ديكور مميزة تتناغم مع جميع الأساليب وتضفي على مساحتك طابعًا من الفخامة والذوق الرفيع. اطلب الآن واستمتع بجودة لا تضاهى.
+            </p>
+            <button class="cta-button">
+                <i class="fas fa-gem"></i>
+                اطلب الآن
+            </button>
+        </div>
+    </section>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>عن الشركة</h3>
+                <p>متخصصون في تقديم تحف رخامية فاخرة تجمع بين الأصالة والحداثة. نستخدم أجود أنواع الرخام الطبيعي ونصنع كل قطعة بدقة الحرفي الماهر لضمان الجودة والتفرد.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> المجموعات</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> معرض الأعمال</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> عن الشركة</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>خدمة العملاء</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الشحن</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الإرجاع والاستبدال</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> طرق الدفع</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> تتبع الطلب</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>اتصل بنا</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-phone"></i> +966 12 345 6789</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> info@marble-art.com</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> الأحد - الخميس: 8ص - 5م</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 رخاميات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // تفعيل الأسئلة الشائعة
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // تأثيرات scroll
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            const parallaxElements = document.querySelectorAll('.parallax-element');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.1 + (index * 0.05);
+                const offset = scrollPosition * speed;
+                element.style.transform = `translateY(${offset}px) rotate(${offset}deg)`;
+            });
+        });
+        
+        // تأثيرات hover للبطاقات
+        document.querySelectorAll('.feature-card, .gallery-item, .review-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const angleX = (y - centerY) / 20;
+                const angleY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+        
+        // تأثيرات للزر الشراء
+        const buyButton = document.querySelector('.buy-button');
+        buyButton.addEventListener('click', () => {
+            buyButton.innerHTML = '<i class="fas fa-check"></i> تمت الإضافة إلى السلة';
+            buyButton.style.background = 'linear-gradient(45deg, var(--accent-color), var(--primary-color))';
+            
+            setTimeout(() => {
+                buyButton.innerHTML = '<i class="fas fa-shopping-cart"></i> أضف إلى السلة';
+                buyButton.style.background = 'linear-gradient(45deg, var(--secondary-color), var(--primary-color))';
+            }, 2000);
+            
+            // تأثير بتلات ورد
+            createPetalEffect();
+        });
+        
+        function createPetalEffect() {
+            const colors = ['#C0B8B0', '#8B786D', '#D4AF37', '#F5F5F5', '#8B786D'];
+            
+            for (let i = 0; i < 50; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.innerHTML = '✿';
+                petal.style.position = 'fixed';
+                petal.style.left = Math.random() * window.innerWidth + 'px';
+                petal.style.top = -10 + 'px';
+                petal.style.zIndex = '9999';
+                petal.style.fontSize = Math.random() * 20 + 10 + 'px';
+                petal.style.color = colors[Math.floor(Math.random() * colors.length)];
+                petal.style.opacity = Math.random() + 0.5;
+                petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(petal);
+                
+                const animationDuration = Math.random() * 3 + 2;
+                
+                petal.animate([
+                    { transform: `translateY(0) translateX(0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) translateX(${Math.random() * 200 - 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: animationDuration * 1000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.9, 1)',
+                    fill: 'forwards'
+                });
+                
+                setTimeout(() => {
+                    petal.remove();
+                }, animationDuration * 1000);
+            }
+        }
+        
+        // تأثيرات تحميل الصفحة
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+            
+            // تأثيرات للعناصر عند التحميل
+            const elements = document.querySelectorAll('.product-image-container, .product-info, .feature-card, .gallery-item, .review-card, .faq-item, .cta-container, .footer-column');
+            
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+        
+        // تهيئة opacity و transform للعناصر قبل التحميل
+        document.querySelectorAll('.product-image-container, .product-info, .feature-card, .gallery-item, .review-card, .faq-item, .cta-container, .footer-column').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.5s ease';
+    </script>
+</body>
+</html>

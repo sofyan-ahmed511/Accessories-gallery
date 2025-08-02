@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسند سماعة مكتبي فاخر - دعم فائق وراحة لا مثيل لها</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #2C3E50; /* أزرق داكن */
+            --secondary-color: #E74C3C; /* أحمر */
+            --accent-color: #F39C12; /* برتقالي */
+            --dark-color: #0F0F12; /* أسود داكن جداً */
+            --light-color: #ECF0F1;
+            --metal-gradient: linear-gradient(135deg, #BDC3C7 0%, #2C3E50 100%);
+            --glow-effect: 0 0 20px rgba(46, 134, 222, 0.3);
+            --text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            --transition-slow: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition-medium: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition-fast: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            overflow-x: hidden;
+            perspective: 1000px;
+            scroll-behavior: smooth;
+        }
+        
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark-color);
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--metal-gradient);
+            border-radius: 10px;
+            border: 2px solid var(--dark-color);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+        
+        /* تصميم فريد للشريط العلوي */
+        header {
+            background: linear-gradient(135deg, rgba(15,15,18,0.98) 0%, rgba(44,62,80,0.95) 100%);
+            padding: 1.5rem 3rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transform: translateY(0);
+            transition: var(--transition-medium);
+        }
+        
+        header.hidden {
+            transform: translateY(-100%);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: var(--metal-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: var(--text-shadow);
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-left: 10px;
+            font-size: 1.8rem;
+            color: var(--accent-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2.5rem;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+            padding: 0.5rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        nav ul li a::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: var(--transition-medium);
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        nav ul li a:hover::before {
+            width: 100%;
+        }
+        
+        nav ul li a span {
+            font-size: 0.7rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition-medium);
+            color: var(--light-color);
+            position: absolute;
+            bottom: -20px;
+            background: rgba(0,0,0,0.7);
+            padding: 2px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        
+        nav ul li a:hover span {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .header-action-btn {
+            color: var(--light-color);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+        
+        .header-action-btn:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary-color);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* تصميم متطور للصفحة الرئيسية */
+        .product-hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 3rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(46, 134, 222, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .product-hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            gap: 4rem;
+        }
+        
+        .product-image-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            flex-shrink: 0;
+            perspective: 2000px;
+        }
+        
+        .product-image-holder {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: var(--transition-slow);
+            transform: rotateY(-15deg) rotateX(10deg);
+        }
+        
+        .product-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            backface-visibility: hidden;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.6));
+            transition: var(--transition-medium);
+        }
+        
+        .product-image.main {
+            transform: translateZ(100px);
+        }
+        
+        .product-image.side {
+            transform: rotateY(90deg) translateZ(100px);
+            opacity: 0.8;
+        }
+        
+        .product-image.back {
+            transform: rotateY(180deg) translateZ(100px);
+            opacity: 0.6;
+        }
+        
+        .product-image.top {
+            transform: rotateX(90deg) translateZ(100px);
+            opacity: 0.7;
+        }
+        
+        .product-info {
+            max-width: 600px;
+            position: relative;
+        }
+        
+        .product-badge {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .product-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--light-color);
+            line-height: 1.2;
+            text-shadow: var(--text-shadow);
+            position: relative;
+        }
+        
+        .product-title span {
+            color: var(--accent-color);
+        }
+        
+        .product-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: rgba(236, 240, 241, 0.8);
+            line-height: 1.6;
+        }
+        
+        .product-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            color: rgba(236, 240, 241, 0.7);
+            position: relative;
+            padding-right: 2rem;
+        }
+        
+        .product-description::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--metal-gradient);
+            border-radius: 3px;
+        }
+        
+        .product-price-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            gap: 1.5rem;
+        }
+        
+        .product-price {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-price-currency {
+            font-size: 1.5rem;
+            margin-left: 5px;
+        }
+        
+        .product-original-price {
+            font-size: 1.8rem;
+            color: rgba(236, 240, 241, 0.5);
+            text-decoration: line-through;
+            position: relative;
+        }
+        
+        .product-discount {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .buy-button {
+            background: linear-gradient(135deg, var(--accent-color), #E67E22);
+            color: var(--dark-color);
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-medium);
+            box-shadow: 0 10px 20px rgba(243, 156, 18, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .buy-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: var(--transition-medium);
+            z-index: -1;
+        }
+        
+        .buy-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(243, 156, 18, 0.5);
+        }
+        
+        .buy-button:hover::before {
+            left: 100%;
+        }
+        
+        .wishlist-button {
+            background: rgba(236, 240, 241, 0.1);
+            color: var(--light-color);
+            border: 1px solid rgba(236, 240, 241, 0.2);
+            padding: 0 1.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .wishlist-button:hover {
+            background: rgba(231, 76, 60, 0.2);
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .product-meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .meta-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(236, 240, 241, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+        
+        .meta-text {
+            font-size: 0.9rem;
+            color: rgba(236, 240, 241, 0.7);
+        }
+        
+        .meta-text strong {
+            color: var(--light-color);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 2px;
+        }
+        
+        /* تأثيرات ثلاثية الأبعاد */
+        .floating-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(236, 240, 241, 0.3);
+            border-radius: 50%;
+            animation: floatDot 15s infinite linear;
+        }
+        
+        @keyframes floatDot {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-200px) translateX(100px); opacity: 0; }
+        }
+        
+        /* قسم تفاصيل المنتج */
+        .product-details-section {
+            padding: 6rem 3rem;
+            background: linear-gradient(to bottom, rgba(15,15,18,0.9), rgba(15,15,18,1));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--light-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--metal-gradient);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: rgba(236, 240, 241, 0.7);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: rgba(44, 62, 80, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(236, 240, 241, 0.1);
+            transition: var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 60%, rgba(243, 156, 18, 0.1) 100%);
+            opacity: 0;
+            transition: var(--transition-medium);
+            z-index: -1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-icon {
+            font-size: 2.8rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.2), transparent);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .feature-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--metal-gradient);
+            border-radius: 3px;
+        }
+        
+        .feature-description {
+            line-height: 1.8;
+            color: rgba(236, 240, 241, 0.7);
+            margin-top: 1.5rem;
+        }
+        
+        /* قسم التصميم ثلاثي الأبعاد */
+        .design-section {
+            padding: 6rem 3rem;
+            background: linear-gradient(to bottom, rgba(15,15,18,1), rgba(15,15,18,0.9));
+            position: relative;
+        }
+        
+        .design-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 5rem;
+        }
+        
+        .design-info {
+            flex: 1;
+            position: relative;
+        }
+        
+        .design-image-container {
+            flex: 1;
+            position: relative;
+            height: 500px;
+            perspective: 2000px;
+        }
+        
+        .design-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform-style: preserve-3d;
+            transition: var(--transition-slow);
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.8));
+        }
+        
+        .design-features {
+            margin-top: 3rem;
+        }
+        
+        .design-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+        
+        .design-feature::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--metal-gradient);
+            border-radius: 2px;
+        }
+        
+        .design-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(243, 156, 18, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            flex-shrink: 0;
+        }
+        
+        .design-feature-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-color);
+        }
+        
+        .design-feature-content p {
+            color: rgba(236, 240, 241, 0.7);
+            line-height: 1.7;
+        }
+        
+        /* قسم معرض المنتج */
+        .gallery-section {
+            padding: 6rem 3rem;
+            background: linear-gradient(to bottom, rgba(15,15,18,0.9), rgba(15,15,18,1));
+            position: relative;
+        }
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 350px;
+            transition: var(--transition-medium);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform-style: preserve-3d;
+        }
+        
+        .gallery-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(15,15,18,0.9), transparent);
+            z-index: 1;
+            opacity: 0;
+            transition: var(--transition-medium);
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            z-index: 2;
+            transform: translateY(100%);
+            transition: var(--transition-medium);
+        }
+        
+        .gallery-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-color);
+        }
+        
+        .gallery-description {
+            color: rgba(236, 240, 241, 0.8);
+            line-height: 1.6;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* قسم المواصفات الفنية */
+        .specs-section {
+            padding: 6rem 3rem;
+            background: linear-gradient(to bottom, rgba(15,15,18,1), rgba(15,15,18,0.9));
+            position: relative;
+        }
+        
+        .specs-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(44, 62, 80, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(236, 240, 241, 0.1);
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .specs-group {
+            margin-bottom: 2rem;
+        }
+        
+        .specs-group-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            position: relative;
+            padding-right: 1rem;
+        }
+        
+        .specs-group-title::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 3px;
+            height: 20px;
+            background: var(--metal-gradient);
+            transform: translateY(-50%);
+        }
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px dashed rgba(236, 240, 241, 0.1);
+        }
+        
+        .spec-name {
+            color: rgba(236, 240, 241, 0.7);
+        }
+        
+        .spec-value {
+            color: var(--light-color);
+            font-weight: 600;
+        }
+        
+        /* قسم التقييمات */
+        .reviews-section {
+            padding: 6rem 3rem;
+            background: linear-gradient(to bottom, rgba(15,15,18,0.9), rgba(15,15,18,1));
+            position: relative;
+        }
+        
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .review-card {
+            background: rgba(44, 62, 80, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(236, 240, 241, 0.1);
+            transition: var(--transition-medium);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .review-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .review-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            margin-left: 1.5rem;
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .review-user-info {
+            flex: 1;
+        }
+        
+        .review-user {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--light-color);
+            margin-bottom: 0.3rem;
+        }
+        
+        .review-date {
+            font-size: 0.9rem;
+            color: rgba(236, 240, 241, 0.6);
+        }
+        
+        .review-stars {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-right: auto;
+        }
+        
+        .review-content {
+            line-height: 1.8;
+            color: rgba(236, 240, 241, 0.8);
+            padding-right: 1rem;
+            position: relative;
+        }
+        
+        .review-content::before {
+            content: """;
+            position: absolute;
+            top: -20px;
+            right: 0;
+            font-size: 5rem;
+            color: rgba(243, 156, 18, 0.1);
+            font-family: serif;
+            line-height: 1;
+            z-index: 0;
+        }
+        
+        /* قسم الأسئلة الشائعة */
+        .faq-section {
+            padding: 6rem 3rem;
+            background: linear-gradient(to bottom, rgba(15,15,18,1), rgba(15,15,18,0.9));
+            position: relative;
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: var(--transition-medium);
+            border: 1px solid rgba(236, 240, 241, 0.1);
+        }
+        
+        .faq-item:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        
+        .faq-question {
+            background: rgba(44, 62, 80, 0.3);
+            padding: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--light-color);
+            transition: var(--transition-medium);
+        }
+        
+        .faq-question:hover {
+            background: rgba(44, 62, 80, 0.5);
+        }
+        
+        .faq-answer {
+            background: rgba(15,15,18,0.7);
+            padding: 0 1.8rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition-medium);
+            line-height: 1.8;
+            color: rgba(236, 240, 241, 0.7);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 1.8rem;
+            max-height: 500px;
+        }
+        
+        .faq-toggle {
+            transition: var(--transition-medium);
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        /* قسم الدعوة للشراء */
+        .cta-section {
+            padding: 8rem 3rem;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(15,15,18,0.9));
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--light-color);
+            text-shadow: var(--text-shadow);
+        }
+        
+        .cta-title span {
+            color: var(--accent-color);
+        }
+        
+        .cta-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            color: rgba(236, 240, 241, 0.8);
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, var(--accent-color), #E67E22);
+            color: var(--dark-color);
+            border: none;
+            padding: 1.5rem 4rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-medium);
+            box-shadow: 0 15px 30px rgba(243, 156, 18, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .cta-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: var(--transition-medium);
+            z-index: -1;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(243, 156, 18, 0.6);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(243, 156, 18, 0.1) 0%, transparent 70%);
+            z-index: 1;
+            animation: pulse 4s infinite alternate;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background: linear-gradient(to top, rgba(15,15,18,0.95), rgba(15,15,18,0.8));
+            padding: 6rem 3rem 3rem;
+            position: relative;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+            border-top: 1px solid rgba(243, 156, 18, 0.2);
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--light-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--metal-gradient);
+        }
+        
+        .footer-about p {
+            color: rgba(236, 240, 241, 0.7);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--metal-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(236, 240, 241, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-medium);
+            color: var(--light-color);
+            font-size: 1.2rem;
+        }
+        
+        .social-link:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-5px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1.2rem;
+        }
+        
+        .footer-links a {
+            color: rgba(236, 240, 241, 0.7);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        .footer-links a i {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: rgba(236, 240, 241, 0.7);
+            line-height: 1.6;
+        }
+        
+        .footer-contact i {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        .footer-newsletter p {
+            color: rgba(236, 240, 241, 0.7);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-bottom: 2rem;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            background: rgba(236, 240, 241, 0.1);
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px 0 0 8px;
+            color: var(--light-color);
+            font-size: 1rem;
+        }
+        
+        .newsletter-input:focus {
+            outline: none;
+            background: rgba(236, 240, 241, 0.2);
+        }
+        
+        .newsletter-button {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-weight: 600;
+        }
+        
+        .newsletter-button:hover {
+            background: #E67E22;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 2rem;
+        }
+        
+        .payment-method {
+            width: 50px;
+            height: 30px;
+            background: rgba(236, 240, 241, 0.1);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(236, 240, 241, 0.1);
+            color: rgba(236, 240, 241, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* تأثيرات متحركة إضافية */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            top: 10%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            filter: blur(30px);
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            top: 60%;
+            right: 15%;
+            width: 150px;
+            height: 150px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation-delay: 2s;
+            animation-duration: 12s;
+        }
+        
+        .shape-3 {
+            bottom: 10%;
+            left: 20%;
+            width: 200px;
+            height: 200px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            filter: blur(50px);
+            animation-delay: 1s;
+            animation-duration: 15s;
+        }
+        
+        /* تأثيرات الظل المعقدة */
+        .complex-shadow {
+            position: relative;
+        }
+        
+        .complex-shadow::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: -1;
+            filter: blur(10px);
+            transition: var(--transition-medium);
+        }
+        
+        .complex-shadow:hover::after {
+            top: 15px;
+            left: 15px;
+            filter: blur(15px);
+        }
+        
+        /* تأثيرات ثلاثية الأبعاد متقدمة */
+        .advanced-3d {
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(0) rotateY(0);
+            transition: var(--transition-slow);
+        }
+        
+        .advanced-3d:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateZ(20px);
+        }
+        
+        /* تأثيرات الإضاءة */
+        .light-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .light-effect::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: var(--transition-medium);
+        }
+        
+        .light-effect:hover::before {
+            top: 50%;
+            left: 50%;
+        }
+        
+        /* استجابة الصفحة */
+        @media (max-width: 1200px) {
+            .product-hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-image-container {
+                margin-bottom: 4rem;
+            }
+            
+            .product-info {
+                max-width: 800px;
+                margin: 0 auto;
+            }
+            
+            .product-actions {
+                justify-content: center;
+            }
+            
+            .product-meta {
+                justify-content: center;
+            }
+            
+            .design-container {
+                flex-direction: column;
+                gap: 3rem;
+            }
+            
+            .design-info {
+                order: 2;
+            }
+            
+            .design-image-container {
+                order: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            nav ul li {
+                margin-left: 1.5rem;
+            }
+            
+            .product-hero-section {
+                padding: 6rem 1.5rem 4rem;
+            }
+            
+            .product-title {
+                font-size: 2.8rem;
+            }
+            
+            .product-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .product-image-container {
+                width: 100%;
+                height: 400px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+            }
+            
+            .cta-title {
+                font-size: 2.2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .logo-icon {
+                font-size: 1.3rem;
+            }
+            
+            nav ul li {
+                margin-left: 1rem;
+            }
+            
+            nav ul li a span {
+                display: none;
+            }
+            
+            .header-action-btn {
+                font-size: 1.1rem;
+            }
+            
+            .product-hero-section {
+                padding: 5rem 1rem 3rem;
+            }
+            
+            .product-title {
+                font-size: 2.2rem;
+            }
+            
+            .product-price-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .buy-button, .wishlist-button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .design-feature {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .design-feature::before {
+                display: none;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-button {
+                border-radius: 8px;
+                padding: 0.8rem;
+            }
+        }
+        
+        /* تأثيرات تحميل الصفحة */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .load-anim {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        /* تهيئة العناصر قبل التحميل */
+        body.preload * {
+            animation: none !important;
+            transition: none !important;
+        }
+        
+        /* إخفاء الصفحة قبل التحميل الكامل */
+        body.preload {
+            opacity: 0;
+            overflow: hidden;
+        }
+        
+        /* تأثيرات عند التمرير */
+        .scroll-anim {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-slow);
+        }
+        
+        .scroll-anim.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="preload">
+    <!-- تأثيرات الأشكال العائمة -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <!-- تأثيرات النقاط العائمة -->
+    <div class="floating-dots">
+        <div class="dot" style="top: 10%; left: 20%; animation-delay: 0s;"></div>
+        <div class="dot" style="top: 30%; left: 80%; animation-delay: 2s;"></div>
+        <div class="dot" style="top: 70%; left: 15%; animation-delay: 4s;"></div>
+        <div class="dot" style="top: 20%; left: 50%; animation-delay: 1s;"></div>
+        <div class="dot" style="top: 80%; left: 70%; animation-delay: 3s;"></div>
+        <div class="dot" style="top: 40%; left: 30%; animation-delay: 5s;"></div>
+        <div class="dot" style="top: 60%; left: 60%; animation-delay: 6s;"></div>
+    </div>
+    
+    <!-- رأس الصفحة -->
+    <header id="header">
+        <div class="header-content">
+            <div class="logo">
+                مسند<span>PRO</span>
+                <i class="fas fa-headphones logo-icon"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية <span>الصفحة الرئيسية</span></a></li>
+                    <li><a href="#features">المميزات <span>اكتشف مميزات المنتج</span></a></li>
+                    <li><a href="#design">التصميم <span>التصميم ثلاثي الأبعاد</span></a></li>
+                    <li><a href="#gallery">المعرض <span>صور المنتج</span></a></li>
+                    <li><a href="#reviews">التقييمات <span>آراء العملاء</span></a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="header-action-btn">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="header-action-btn">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="header-action-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- قسم المنتج الرئيسي -->
+    <section class="product-hero-section">
+        <div class="product-hero-bg"></div>
+        
+        <div class="product-hero-content load-anim">
+            <div class="product-image-container advanced-3d">
+                <div class="product-image-holder">
+                    <img src="https://images.unsplash.com/photo-1641247456466-95e68ac46d3b?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="مسند سماعة مكتبي - منظر أمامي" class="product-image main">
+                    <img src="https://images.unsplash.com/photo-1641247456466-95e68ac46d3b?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="مسند سماعة مكتبي - منظر جانبي" class="product-image side">
+                    <img src="https://images.unsplash.com/photo-1641247456466-95e68ac46d3b?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="مسند سماعة مكتبي - منظر خلفي" class="product-image back">
+                    <img src="https://images.unsplash.com/photo-1641247456466-95e68ac46d3b?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="مسند سماعة مكتبي - منظر علوي" class="product-image top">
+                </div>
+            </div>
+            
+            <div class="product-info">
+                <span class="product-badge">الأكثر مبيعاً</span>
+                <h1 class="product-title">مسند سماعة مكتبي <span>فاخر</span></h1>
+                <h2 class="product-subtitle">دعم فائق وراحة لا مثيل لها لسماعاتك المفضلة</h2>
+                <p class="product-description">
+                    مسند سماعة مكتبي مصمم بعناية فائقة ليقدم أقصى درجات الراحة والدعم لسماعاتك. مصنوع من مواد عالية الجودة مع قاعدة معدنية ثقيلة لتوفير الاستقرار، وسطح ناعم من الإسفنج المغطى بقطعة قماش فاخرة لحماية سماعاتك.
+                </p>
+                
+                <div class="product-price-container">
+                    <div class="product-price">
+                        249<span class="product-price-currency">ر.س</span>
+                    </div>
+                    <div class="product-original-price">349 ر.س</div>
+                    <div class="product-discount">وفر 29%</div>
+                </div>
+                
+                <div class="product-actions">
+                    <button class="buy-button light-effect">
+                        <i class="fas fa-shopping-cart"></i>
+                        أضف إلى السلة
+                    </button>
+                    <button class="wishlist-button">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+                
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <div class="meta-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="meta-text">
+                            <strong>ضمان سنتين</strong>
+                            تغطية كاملة ضد العيوب
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="meta-text">
+                            <strong>شحن سريع</strong>
+                            توصيل خلال 2-3 أيام عمل
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم تفاصيل المنتج -->
+    <section class="product-details-section" id="features">
+        <div class="section-header scroll-anim">
+            <h2 class="section-title">مميزات المسند الفريدة</h2>
+            <p class="section-subtitle">
+                صمم مسند السماعة الخاص بنا بعناية فائقة ليوفر حلاً مثالياً لتخزين سماعاتك وحمايتها مع إضافة لمسة أنيقة لمكتبك
+            </p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card scroll-anim">
+                <div class="feature-icon">
+                    <i class="fas fa-weight-hanging"></i>
+                </div>
+                <h3 class="feature-title">قاعدة معدنية ثقيلة</h3>
+                <p class="feature-description">
+                    قاعدة مصنوعة من المعدن عالي الجودة بوزن مثالي لتوفير ثبات كامل ومنع الانقلاب حتى مع السماعات الثقيلة.
+                </p>
+            </div>
+            
+            <div class="feature-card scroll-anim">
+                <div class="feature-icon">
+                    <i class="fas fa-couch"></i>
+                </div>
+                <h3 class="feature-title">سطح إسفنجي مريح</h3>
+                <p class="feature-description">
+                    سطح مصنوع من الإسفنج عالي الكثافة المغطى بقطعة قماش ناعمة لحماية سماعاتك من الخدوش والتلف.
+                </p>
+            </div>
+            
+            <div class="feature-card scroll-anim">
+                <div class="feature-icon">
+                    <i class="fas fa-ruler-combined"></i>
+                </div>
+                <h3 class="feature-title">تصميم متعدد الأحجام</h3>
+                <p class="feature-description">
+                    مناسب لجميع أحجام السماعات من الصغيرة إلى الكبيرة بفضل تصميمه الذكي القابل للتكيف.
+                </p>
+            </div>
+            
+            <div class="feature-card scroll-anim">
+                <div class="feature-icon">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <h3 class="feature-title">تهوية مثالية</h3>
+                <p class="feature-description">
+                    تصميم مثقب يسمح بتدفق الهواء حول السماعات لمنع تراكم الحرارة والرطوبة.
+                </p>
+            </div>
+            
+            <div class="feature-card scroll-anim">
+                <div class="feature-icon">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+                <h3 class="feature-title">زاوية قابلة للتعديل</h3>
+                <p class="feature-description">
+                    يمكنك تعديل زاوية المسند حسب احتياجاتك لتوفير أفضل دعم لسماعاتك.
+                </p>
+            </div>
+            
+            <div class="feature-card scroll-anim">
+                <div class="feature-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3 class="feature-title">ألوان متنوعة</h3>
+                <p class="feature-description">
+                    متوفر بعدة ألوان أنيقة لتتناسب مع ديكور مكتبك وأجهزتك.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم التصميم ثلاثي الأبعاد -->
+    <section class="design-section" id="design">
+        <div class="section-header scroll-anim">
+            <h2 class="section-title">تصميم ثلاثي الأبعاد</h2>
+            <p class="section-subtitle">
+                تصميم هندسي دقيق يوفر أقصى درجات الدعم والراحة لسماعاتك المفضلة
+            </p>
+        </div>
+        
+        <div class="design-container">
+            <div class="design-info scroll-anim">
+                <h3 class="section-title" style="text-align: right; margin-bottom: 2rem;">هندسة متطورة</h3>
+                <p style="line-height: 1.8; color: rgba(236, 240, 241, 0.8); margin-bottom: 2rem;">
+                    تم تصميم مسند السماعة باستخدام أحدث برامج التصميم ثلاثية الأبعاد لتحقيق التوازن المثالي بين الشكل والوظيفة. كل منحنى وزاوية تم حسابها بدقة لتوفير أفضل دعم لسماعاتك.
+                </p>
+                
+                <div class="design-features">
+                    <div class="design-feature scroll-anim">
+                        <div class="design-feature-icon">
+                            <i class="fas fa-drafting-compass"></i>
+                        </div>
+                        <div class="design-feature-content">
+                            <h4>زاوية الميل المثالية</h4>
+                            <p>زاوية 15 درجة مصممة لدعم وزن السماعات دون إجهاد الحزام العلوي</p>
+                        </div>
+                    </div>
+                    
+                    <div class="design-feature scroll-anim">
+                        <div class="design-feature-icon">
+                            <i class="fas fa-vector-square"></i>
+                        </div>
+                        <div class="design-feature-content">
+                            <h4>منحنيات مريحة</h4>
+                            <p>منحنيات ناعمة تمنع الضغط على نقاط الاتصال الحساسة في السماعات</p>
+                        </div>
+                    </div>
+                    
+                    <div class="design-feature scroll-anim">
+                        <div class="design-feature-icon">
+                            <i class="fas fa-ruler-combined"></i>
+                        </div>
+                        <div class="design-feature-content">
+                            <h4>أبعاد دقيقة</h4>
+                            <p>أبعاد مصممة لتناسب معظم أحجام السماعات في السوق</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="design-image-container advanced-3d scroll-anim">
+                <img src="https://images.unsplash.com/photo-1641247494318-5a7d3a445482?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDV8fHxlbnwwfHx8fHw%3D" alt="تصميم ثلاثي الأبعاد لمسند السماعة" class="design-image">
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم معرض المنتج -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header scroll-anim">
+            <h2 class="section-title">معرض المنتج</h2>
+            <p class="section-subtitle">
+                استكشف جمال وتفاصيل مسند السماعة المكتبي من مختلف الزوايا
+            </p>
+        </div>
+        
+        <div class="gallery-container">
+            <div class="gallery-item complex-shadow scroll-anim">
+                <img src="https://images.unsplash.com/photo-1629317337307-e37f95ebc372?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDExfHx8ZW58MHx8fHx8" alt="مسند سماعة مكتبي - منظر أمامي" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">منظر أمامي</h3>
+                    <p class="gallery-description">تصميم أنيق يناسب جميع أنواع السماعات</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item complex-shadow scroll-anim">
+                <img src="https://images.unsplash.com/photo-1629317443309-2f4d67092065?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE5fHx8ZW58MHx8fHx8" alt="مسند سماعة مكتبي - منظر جانبي" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">منظر جانبي</h3>
+                    <p class="gallery-description">زاوية الميل المثالية لدعم السماعات</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item complex-shadow scroll-anim">
+                <img src="https://images.unsplash.com/photo-1629317443274-7419b5dfb750?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDMwfHx8ZW58MHx8fHx8" alt="مسند سماعة مكتبي - مع سماعات" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">مع سماعات</h3>
+                    <p class="gallery-description">دعم مثالي للسماعات أثناء عدم الاستخدام</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item complex-shadow scroll-anim">
+                <img src="https://images.unsplash.com/photo-1616763355603-9755a640a287?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDc1fHx8ZW58MHx8fHx8" alt="مسند سماعة مكتبي - على المكتب" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">على المكتب</h3>
+                    <p class="gallery-description">إضافة أنيقة لمكتبك أو مكان عملك</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item complex-shadow scroll-anim">
+                <img src="https://images.unsplash.com/photo-1661493818244-8737239f7e8c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDg0fHx8ZW58MHx8fHx8" alt="مسند سماعة مكتبي - تفاصيل القاعدة" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">تفاصيل القاعدة</h3>
+                    <p class="gallery-description">قاعدة معدنية ثقيلة لتوفير الثبات</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item complex-shadow scroll-anim">
+                <img src="https://images.unsplash.com/photo-1548611716-3000815a5803?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDg3fHx8ZW58MHx8fHx8" alt="مسند سماعة مكتبي - ألوان متعددة" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">ألوان متعددة</h3>
+                    <p class="gallery-description">اختر اللون الذي يناسب ذوقك وديكورك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم المواصفات الفنية -->
+    <section class="specs-section">
+        <div class="section-header scroll-anim">
+            <h2 class="section-title">المواصفات الفنية</h2>
+            <p class="section-subtitle">
+                جميع التفاصيل التقنية التي تحتاج لمعرفتها عن مسند السماعة المكتبي
+            </p>
+        </div>
+        
+        <div class="specs-container scroll-anim">
+            <div class="specs-grid">
+                <div class="specs-group">
+                    <h3 class="specs-group-title">الأبعاد والوزن</h3>
+                    <div class="spec-item">
+                        <span class="spec-name">الارتفاع</span>
+                        <span class="spec-value">25 سم</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">العرض</span>
+                        <span class="spec-value">20 سم</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">العمق</span>
+                        <span class="spec-value">15 سم</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">الوزن</span>
+                        <span class="spec-value">1.2 كجم</span>
+                    </div>
+                </div>
+                
+                <div class="specs-group">
+                    <h3 class="specs-group-title">المواد</h3>
+                    <div class="spec-item">
+                        <span class="spec-name">القاعدة</span>
+                        <span class="spec-value">معدن مصبوب</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">السطح</span>
+                        <span class="spec-value">إسفنج عالي الكثافة</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">التغطية</span>
+                        <span class="spec-value">قماش فاخر مضاد للبقع</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">الطلاء</span>
+                        <span class="spec-value">طلاء مقاوم للخدوش</span>
+                    </div>
+                </div>
+                
+                <div class="specs-group">
+                    <h3 class="specs-group-title">التوافق</h3>
+                    <div class="spec-item">
+                        <span class="spec-name">نوع السماعات</span>
+                        <span class="spec-value">جميع الأنواع</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">الحجم</span>
+                        <span class="spec-value">صغير - كبير</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">الوزن الأقصى</span>
+                        <span class="spec-value">2.5 كجم</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">الأسطح</span>
+                        <span class="spec-value">جميع الأسطح</span>
+                    </div>
+                </div>
+                
+                <div class="specs-group">
+                    <h3 class="specs-group-title">ضمان</h3>
+                    <div class="spec-item">
+                        <span class="spec-name">المدة</span>
+                        <span class="spec-value">24 شهر</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">التغطية</span>
+                        <span class="spec-value">عيوب الصناعة</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">الدعم</span>
+                        <span class="spec-value">طوال اليوم</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">الإرجاع</span>
+                        <span class="spec-value">30 يوم</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم التقييمات -->
+    <section class="reviews-section" id="reviews">
+        <div class="section-header scroll-anim">
+            <h2 class="section-title">آراء العملاء</h2>
+            <p class="section-subtitle">
+                ماذا يقول عملاؤنا عن مسند السماعة المكتبي
+            </p>
+        </div>
+        
+        <div class="reviews-container">
+            <div class="review-card scroll-anim">
+                <div class="review-header">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="أحمد محمد" class="review-avatar">
+                    <div class="review-user-info">
+                        <div class="review-user">أحمد محمد</div>
+                        <div class="review-date">15 يونيو 2023</div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="review-content">
+                    هذا المسند رائع جداً! لقد جربت عدة مساند من قبل ولكن هذا الأفضل على الإطلاق. القاعدة المعدنية ثقيلة جداً وتوفر ثباتاً ممتازاً، والسطح الإسفنجي ناعم جداً ولا يترك أي علامات على سماعاتي. التصميم أنيق جداً ويناسب مكتبي تماماً. الشحن كان سريعاً والتغليف متقن. أوصي به بشدة!
+                </div>
+            </div>
+            
+            <div class="review-card scroll-anim">
+                <div class="review-header">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="سارة عبدالله" class="review-avatar">
+                    <div class="review-user-info">
+                        <div class="review-user">سارة عبدالله</div>
+                        <div class="review-date">2 يوليو 2023</div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                <div class="review-content">
+                    مسند ممتاز بكل المقاييس. اشتريته لزوجي في عيد ميلاده وكان سعيداً جداً به. الجودة عالية جداً والسعر معقول مقارنة بالجودة التي يقدمها. ما يعجبني أكثر هو أن السماعة لا تنزلق منه حتى لو حركت المكتب بقوة. اللون جميل ويناسب سماعاته السوداء. الشحن استغرق يومين فقط والتغليف كان ممتازاً.
+                </div>
+            </div>
+            
+            <div class="review-card scroll-anim">
+                <div class="review-header">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="خالد أحمد" class="review-avatar">
+                    <div class="review-user-info">
+                        <div class="review-user">خالد أحمد</div>
+                        <div class="review-date">22 مايو 2023</div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="review-content">
+                    كمحترف في مجال الصوت، أستخدم سماعات باهظة الثمن وأحتاج إلى مسند يحافظ عليها. هذا المسند وفر الحماية المثالية لسماعاتي. السطح الناعم يمنع الخدوش والقاعدة الثقيلة تمنع الانقلاب. التصميم أنيق جداً ويضفي لمسة احترافية على استديو الصوت الخاص بي. اشتريت اثنين وسأطلب المزيد لفريقي.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الأسئلة الشائعة -->
+    <section class="faq-section">
+        <div class="section-header scroll-anim">
+            <h2 class="section-title">أسئلة شائعة</h2>
+            <p class="section-subtitle">
+                أجوبة على أكثر الأسئلة شيوعاً حول مسند السماعة المكتبي
+            </p>
+        </div>
+        
+        <div class="faq-container">
+            <div class="faq-item scroll-anim">
+                <div class="faq-question">
+                    هل هذا المسند مناسب لجميع أنواع السماعات؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    نعم، تم تصميم المسند ليكون متوافقاً مع معظم أنواع السماعات في السوق. الأبعاد مناسبة للسماعات الصغيرة والكبيرة، والقاعدة المعدنية قادرة على تحمل وزن السماعات الثقيلة. السطح الإسفنجي قابل للتكيف مع أشكال مختلفة من السماعات.
+                </div>
+            </div>
+            
+            <div class="faq-item scroll-anim">
+                <div class="faq-question">
+                    كيف يمكنني تنظيف المسند؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    لتنظيف المسند، نوصي باستخدام قطعة قماش ناعمة مبللة قليلاً بالماء الفاتر. يمكن استخدام صابون لطيف خال من المواد الكيميائية القوية للبقع الصعبة. تجنب استخدام المنظفات الكاشطة أو المذيبات القوية التي قد تتلف سطح القماش. لا تنقع المسند في الماء أو تستخدم الغسالة.
+                </div>
+            </div>
+            
+            <div class="faq-item scroll-anim">
+                <div class="faq-question">
+                    ما هي مدة الشحن المتوقعة؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    مدة الشحن تتراوح بين 2-3 أيام عمل داخل المملكة العربية السعودية. للدول الأخرى، تتراوح بين 5-10 أيام عمل حسب الوجهة. نقدم خدمة التتبع للطلبات الدولية. كل مسند يتم تغليفه بعناية فائقة في صندوق مبطن لضمان وصوله بحالة ممتازة.
+                </div>
+            </div>
+            
+            <div class="faq-item scroll-anim">
+                <div class="faq-question">
+                    هل يمكن إرجاع المنتج إذا لم يعجبني؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    نعم، نقدم سياسة إرجاع لمدة 30 يومًا. إذا لم تكن راضيًا عن المنتج لأي سبب، يمكنك إعادته واسترداد المبلغ بالكامل. يجب أن يكون المنتج في حالته الأصلية مع جميع الملحقات والتغليف. يتحمل العميل تكاليف شحن الإرجاع ما لم يكن هناك خطأ من جانبنا.
+                </div>
+            </div>
+            
+            <div class="faq-item scroll-anim">
+                <div class="faq-question">
+                    ما هي ألوان المسند المتوفرة؟
+                    <i class="fas fa-plus faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    يتوفر المسند حاليًا بالألوان التالية: أسود، رمادي، أزرق داكن، وبني. كل لون مصنوع من نفس المواد عالية الجودة. يمكنك اختيار اللون الذي يناسب ذوقك وديكور مكتبك. نعمل على إضافة ألوان جديدة في المستقبل القريب.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الدعوة للشراء -->
+    <section class="cta-section">
+        <div class="cta-bg"></div>
+        <div class="cta-container">
+            <h2 class="cta-title scroll-anim">احصل على مسند سماعتك <span>الفاخر</span> اليوم</h2>
+            <p class="cta-description scroll-anim">
+                لا تفوت الفرصة لامتلاك هذا المسند الرائع الذي يجمع بين الجودة العالية والتصميم الأنيق. هدية مثالية لنفسك أو لأحبائك من محبي السماعات.
+            </p>
+            <button class="cta-button light-effect scroll-anim">
+                <i class="fas fa-shopping-cart"></i>
+                أطلب الآن واستلم خلال 3 أيام
+            </button>
+        </div>
+    </section>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column footer-about">
+                <div class="footer-logo">
+                    مسند<span>PRO</span>
+                </div>
+                <p>
+                    متخصصون في تقديم أفضل حلول تخزين وحماية السماعات للمحترفين والهواة. نؤمن بأن التفاصيل الصغيرة تصنع الفارق الكبير في تجربة المستخدم.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="#features"><i class="fas fa-chevron-left"></i> المميزات</a></li>
+                    <li><a href="#design"><i class="fas fa-chevron-left"></i> التصميم</a></li>
+                    <li><a href="#gallery"><i class="fas fa-chevron-left"></i> المعرض</a></li>
+                    <li><a href="#reviews"><i class="fas fa-chevron-left"></i> التقييمات</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>خدمة العملاء</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الشحن</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الإرجاع والاستبدال</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> طرق الدفع</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> تتبع الطلب</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column footer-contact">
+                <h3>اتصل بنا</h3>
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    الرياض، المملكة العربية السعودية
+                </p>
+                <p>
+                    <i class="fas fa-phone"></i>
+                    +966 12 345 6789
+                </p>
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    info@headphonestand.com
+                </p>
+                <p>
+                    <i class="fas fa-clock"></i>
+                    الأحد - الخميس: 8ص - 5م
+                </p>
+                
+                <div class="footer-newsletter">
+                    <h3>النشرة البريدية</h3>
+                    <p>اشترك ليصلك كل جديد عن منتجاتنا وعروضنا الحصرية</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="newsletter-input" required>
+                        <button type="submit" class="newsletter-button">اشترك</button>
+                    </form>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <i class="fab fa-cc-visa"></i>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fab fa-cc-mastercard"></i>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fab fa-cc-paypal"></i>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fab fa-cc-apple-pay"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 مسندPRO. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // إخفاء حالة التحميل المسبق عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            document.body.classList.remove('preload');
+            
+            // تأثيرات الظهور التدريجي للعناصر
+            const elements = document.querySelectorAll('.product-hero-content, .product-info, .feature-card, .gallery-item, .review-card, .faq-item, .cta-container, .footer-column');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+        
+        // إخفاء/إظهار الهيدر عند التمرير
+        let lastScroll = 0;
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', function() {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll <= 100) {
+                header.classList.remove('hidden');
+                return;
+            }
+            
+            if (currentScroll > lastScroll && !header.classList.contains('hidden')) {
+                header.classList.add('hidden');
+            } else if (currentScroll < lastScroll && header.classList.contains('hidden')) {
+                header.classList.remove('hidden');
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // تأثيرات التمرير للعناصر
+        const scrollElements = document.querySelectorAll('.scroll-anim');
+        
+        const elementInView = (el, dividend = 1) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (
+                elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+            );
+        };
+        
+        const displayScrollElement = (element) => {
+            element.classList.add('animated');
+        };
+        
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 1.25)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', () => {
+            handleScrollAnimation();
+        });
+        
+        // تشغيل مرة أولى عند التحميل
+        handleScrollAnimation();
+        
+        // تفعيل الأسئلة الشائعة
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // تأثيرات ثلاثية الأبعاد لصور المنتج
+        const imageHolder = document.querySelector('.product-image-holder');
+        
+        document.addEventListener('mousemove', (e) => {
+            if (!imageHolder) return;
+            
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            
+            imageHolder.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+        
+        // تأثيرات عند مغادرة المؤشر
+        document.addEventListener('mouseleave', () => {
+            if (!imageHolder) return;
+            
+            imageHolder.style.transform = 'rotateY(-15deg) rotateX(10deg)';
+        });
+        
+        // تأثيرات ثلاثية الأبعاد لصور التصميم
+        const designImage = document.querySelector('.design-image');
+        
+        if (designImage) {
+            document.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 20;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 20;
+                
+                designImage.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg) translateZ(20px)`;
+            });
+            
+            document.addEventListener('mouseleave', () => {
+                designImage.style.transform = 'rotateY(0) rotateX(0) translateZ(0)';
+            });
+        }
+        
+        // تأثيرات للزر الشراء
+        const buyButton = document.querySelector('.buy-button');
+        
+        if (buyButton) {
+            buyButton.addEventListener('click', () => {
+                buyButton.innerHTML = '<i class="fas fa-check"></i> تمت الإضافة إلى السلة';
+                buyButton.style.background = 'linear-gradient(135deg, var(--secondary-color), var(--primary-color))';
+                
+                setTimeout(() => {
+                    buyButton.innerHTML = '<i class="fas fa-shopping-cart"></i> أضف إلى السلة';
+                    buyButton.style.background = 'linear-gradient(135deg, var(--accent-color), #E67E22)';
+                }, 2000);
+                
+                // تأثيرات بصرية عند الشراء
+                createParticles();
+            });
+        }
+        
+        // إنشاء تأثيرات جسيمات عند الشراء
+        function createParticles() {
+            const colors = ['#F39C12', '#E74C3C', '#2C3E50', '#ECF0F1'];
+            
+            for (let i = 0; i < 100; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 8 + 2 + 'px';
+                particle.style.height = Math.random() * 8 + 2 + 'px';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.position = 'fixed';
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.top = window.innerHeight + 'px';
+                particle.style.zIndex = '9999';
+                particle.style.borderRadius = '50%';
+                particle.style.opacity = Math.random() + 0.3;
+                particle.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(particle);
+                
+                const animationDuration = Math.random() * 3 + 2;
+                
+                particle.animate([
+                    { transform: `translateY(0) translateX(0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateY(${-window.innerHeight}px) translateX(${Math.random() * 200 - 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: animationDuration * 1000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.9, 1)',
+                    fill: 'forwards'
+                });
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, animationDuration * 1000);
+            }
+        }
+        
+        // تأثيرات hover للبطاقات
+        document.querySelectorAll('.feature-card, .gallery-item, .review-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const angleX = (y - centerY) / 20;
+                const angleY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+        
+        // تهيئة opacity و transform للعناصر قبل التحميل
+        document.querySelectorAll('.product-hero-content, .product-info, .feature-card, .gallery-item, .review-card, .faq-item, .cta-container, .footer-column').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+    </script>
+</body>
+</html>
